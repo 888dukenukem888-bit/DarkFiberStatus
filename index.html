@@ -1,506 +1,168 @@
-<!--
-	THIS EXAMPLE WAS DOWNLOADED FROM https://echarts.apache.org/examples/en/editor.html?code=5VtrjxPXGf6OxH84hSDbxev1jO8LLNpl7QSFBARUSbSsyqw99k4zvsgzXnazskRIU6WiEhVN20gtSVP1ayWaQiAQNn9h_Bf4JX3eM2dmztgzs2subaJai43PnOt7ed7b8eIiOxP9YmsrV1fiHh490uz3LJu1NFu3GF5n2HpKKeUUNZVNKWXxWRGfVfFZcz_VPP88eoQGhl8pVRF9VPFZEJ9F8SnWUPkaG6e8jdzQ9Q_1XsuijRSzrJRlihI8bemmdcnUevRUyVfxVM3n8-hT4e9lBe9ui3gvlspTLdK7UlILNLc3e1tr2taaZms0PZ1qfa-ndfUlHKa0UMtXUll-tm3NHOlLxRJmYM2-2R8upY4XVqtqo5wab3BqeONorkvD_kKtoGCsO47v0R9Xzq-UGiupsUvEhOWUfAHkmF4uNKxQUhYKFRBVGlYqy6spa8X6WnV6l1HLldSo0x24nFIuYlzycs495-_O3QWsGhpaqMgr5sur5bXiYVYsVcHh5BUjCVOE8LwAYWpq7YUIU6ph3PzLqbUX44OSx_GSl6u_-_ZKsJ4nZfJyqrpWqNcPsVylCNmcXe7okWntumJrQxvaVSxXC2Vfq-2-rZlCrcs1VS3yUTGIxs5dfOfSL67W1yKfBnhmmLsN0mfM6et1rqsN0tS0zGwrN9Rbo6aeTltZZmeozWInmZ3jR8qyfCYjbb456tJsVUIGOpSp20xrNsXk_FhoDVbNtfvDutbcSm_TxHu878kzbPuUP1NuMLK20mjPnGLjiKUu6_h_eDUV373h6xV64OFhzjINHKWaiVhXDS9M8_prqzGL08K5XM5bLMuCLzReZiuaz7d0zZzaa2GaNN5OZzdYCDbIZ_J3V5jeXUcbYNqpQ0NicW6PmVqWbXJmamDmJrFRNk8LkmAkDEmUv7fqFy7VL19JFL92l0gIeV5mV-yh0euk39HsrdywP-q10r0MbXdgalh88dpq-uyZ9LXWXmGcOZk--7NrrUxmsZNlKZZK3sbVyyvn3mZX6pfP15P3Yg-15ofcnobtUYA3gU6HwDlAiMAA88nOkaLTjHtE29CsgUnjoOGvEYCX2-6tGMCF2y6tH1gB95G_mwCZjh4ZS9LB93ZFHxrwZM6IY7saT3xI881yDGM2n9HeHeD_qU1t6K5g2RiBBhJbt2VnZcewzvda-s4Sy_OW3ZkWDH_PaNlbGKhWT7jjDFvvXrF3TUy_J2BRpty6vcFcUNW7gy3NMiz0c8W03W-O8C1l8WN4vlVoPmtLa_VvrJojTKqoWfGdzzy7Co13lzK1Td3017G2-jeoN5DObRj0LcM2-j2sbfQso6V7a0Nfu5pt65gcyrfMBi5AsuUzrJDPs7PMZhjj9RaHTR1v8FcwSc--YnyE_deklvd0o7NlEwv6ZgvM9LYKZ1Rbcl1Szr_0L7PM4Boqdm-0WdqgHVQzbKjbo2GP9UamCVlw98BVkHRNBv91YyPXNqB_LS4PLTtHwkCqA_gXQ8Vk7tiz7qc4L_jNO40BKGNhG-J08-Klq-cvvhujlf0B0dnTnk3wq8NxQXAQUr-qqGreJZ3WM0B99F8bDfkn8RxGOvSsDhHqdTC0Odo0mhdHXHqpB_bnfO584zxkk4-dh5NbzhPn8RKjhsnNyafOs8mdyR32_ObnzPnBeercd54tTn6NjyeTW1nmPHMeO9_KfZ7RI2cffR9jqofO08nv8Pi28x2GT27iwb_x_nDy8eRjWrszNFpLrhsN34GZehucrgKshy7TyVG0-wO3bcuThEL5REpIQfKoVAk95YEVGkjjyMvxDv81zvBs8infHZ3nkXN_8hts_w5z9kGSx-x9hrfJrcknOM0tdPgBHb9hzvc43rfOg8knAeHuo_ExJzsQ4FLf6HGVEAJpGj0gx_peCDFSmmliT3CDXMHmmNPvm7aB_YuBMA6dDk2Uomk9dYkSioZSUQWqokN_2NKH_sNCoaiUgNjyQwFKimi09R3Y4jAkpY7X1Xq1AVGTFFRRffrLqq8NtS53nMTGPTUzWjsQZffxen4jR7rLzy80yutHxzs_1Ze3ib5eb-La3ZB8Bhzw-pD6-_NB3fKZYFfgBRyQLbtLDsn10y1jG7iOY585RkdcuOHKC8LFU11t2DF6C5t92-53l6qDnVO8h0VUUAqDnWPLb-xxDFrHGTfGpxcx1_J1_1jMXQSuS2iVlmHBsu8utU0c61cjyzbauwsgga337CVrAJu_sKnbiHJ7p-DNLKlFWigqgman0bvnTety7HituAIzemzZ-crV19OL1Onw413b7B40IAWdFB5L2nOs-IEzY6hB_Pyz5OCgDI6cJlSW-BFDKEF-UmaifeiAMicUIpDzDxeWCKj2SV9vQpEBNKSVS7NbgegGqI-z-E4nR_7Q3l47G2NY8caeneP_Gx9bfv7nO4y-kz2CnMWzdGYumZHlgJEiiDmAhdFsJAsX-urHaOR6-94zp2tEvwEPHtLUfdH31Hln9nOG8DKTs_sNY0dvpbmbPZ-QDLRWC5bO_-4iHf8KMWFW3zRaTKBhaPKI16vkcCxPuHI5XwC-YB2d_QN4kTCL0A9ICQgLxydM2bOA8uLKWr2aT5EzdryxutpQkT1JEEkhKH2bCwlLv7EHzo1PhKKlkJwkAM2MDHE77L6ER0Xc9TvgsQz39yRHYxbshTcXhL5hyRNS5z7m4WPUc-4IIvob-O3_JSvxWsEl0UJ4iAkCC-8MHtC-8ygB0uc2GO1EhPnx0OIL5wEcuvshj_UgAxo14bnVtVJdCVFDQt3BT4QaX3IFe8pd4ofcLX44Fxkg8ARBFPtNwU61olSU1HhWXCJxQ57nJJ_h-Wd3U2OXmDxfom1aaeRDiKyRLsiPndJ3IWsUUTydm9IRCpduQ5eDVOmUNVUy4xOHJcgsJvt5AhE4RUa176-8fz4u1SRyJUHA560lkixNQGSnP9wNqkVSkO-3UcwYSq7Qizz9C0aPBy6Is_TZKEapq7XCKkItP3JxR101KJ9DGRNKdrQ109KnelwQSZFgLpd34YhIcb-F0xVZ5poGN2ISZPQC15c9vRe1_bROPxV9RwrRB4lCxNNrsULEndqAhpHS0tXwtVASKZKZk0ohLU9AE9RsZ7xSCShQLlaK1dUpCkh0A2oY9qEYgkSFu-2WZm3prVkGebPEMyiZhW4uM-X8lVwmBMy3kdmBAzX5xE30BISijlcj4_-Y0yZLczwbArHtkmgUeZk1xJkK7GXQxJMomG6JgWH_Rxy7F5VJc_aRdPv-5bl2GC28UH-z_m5cBY2c4w5q8H6SygWr9ZSXdaCk4j-dvzhfYwtTNW6piClVCsM1X7nymPL91DSnBdzUTMqtU1KyDIkylMuTMliRiOWT3NJNvWnrrXf6LSJ8d0TJN1P3c81JNEosrdDUlKH3sQqzLOAVn7xC3lX4nLzjlGp5kjFL4Snl86sV9JqtT9Brtkbh5hRn6xSi_U04OGjNS61yxSHwJwTVRR3AT_VRyoc7g6L0w51BudwjVuLR-mWtZVCJY72QZfhDPjfPM6Qy4kxXKyIrFlNVCwiLvNhs2WJ6u9c9Yl_rCf_dy5pcxwHkBmnaGbmTV_RrHLnSVPuU8Qwewg21tV4Tg4pSK6HUW2KIos5SR3gPIgcgIezww5Whjkcy3QyTXNppygmdln1F1Hi92ze87GIQ3UI9KCUv_DwR826gMhNR7EoNO5taWi3UsuUq_eVz-UomjKcx88m5A-CYTHu6uhDunk9cvlTLKoV8Vi2WaX21JDYwvWYFa3qIE71MNfmUuEmCWyhZOEpJy-Aak6gFiKNJ2RCPu4eGEq9ME5UPleAFHJWKovMs4IGxv5JzPwm2IkB8GrgsOMFQxxcDL2u3C80R8B4JUj5PcOAewqAhhD6oJMmFlxjbHF90NARgrBvZUAJ0A9cFyvkNgAUVHwNJfWnsCkChnIBooTS2KMZQeSWiBDOTng0fQ07UHpSmFbHjdVExkOfJjK_1_DxiKB0YBaANpVFq1F4aQCNKZZ43N215YsplsSWzWZslY7TIRbuGrCQDyEHo_RE5NbFKH50NJY2MTWJB7SjL8ID7k1TVxCS_d1CxfUrlT8o6ON9lktQ3Pj82o8Z0uGgdDsgm63DQ6iqYl6UNtCXSI_dd3LBHnmU3BI9yJYmikUDgzSGHAhxGKCA3hk24gZH4EjAZIKLFOkE9_QbTm1u43WTlOkNtsGU0cxQfwJ0aQlwAP3Qzyf1DCB2yo3us325bOuTDvy3pGxMyJAX-D7drq2RMQrYpGIpJE4bmFRoqmRs_s_8KnawAqLxrHVFA5TtaougQ-FlRuODmWKNxoZqrvjgucCLBHygqWXgG-VxNlYzUDEYUK6VSOQRPh8SIQiRG4J5OMc7NvaDt9kc4g8SHbn9bv7itD03umVtbRtv-gActM0iihrw_EaAe1vvb8xIuQVox5ApF62a9UcTrsLoZJWYhGbnufOn8a_JbwFQAO0tBfcrdF88By_IScWOJXzW8GpZQ2eC42enQQylozIdszgHSJYs-XVMPeCsVvwIazO-YH-CIv1o3PNEJl4Bjbpvlu6knp4pQsxbrK0jBHBbLczinJ34d9or8mwPMlRfseipQONA4iRHzGqfK_9I4hQIqFfB5aNs0FYq9DtPkVmjnt04RbjTME3ekuZmKd6KpW2JFJsFxxlgOafN4zPVGoxxcqXzVlhG_a6hUs6pCHKrC74g3jfIF31dlGuPcZ-V12Mzi_M73I17F20ekfRu3KXEV8D5Q5wkPn2_LMbJSen7zD_w3T4cKl4PucwbMc4FX6KI8j223vdh2PTAg21KyJRRvS_n6SCgTt01wiz4sJ9491rB4BNcLDxGUg1nl-Znl3m-l65x0bTMIaihL4jwiltEdT4Q8YNxjfh-UWEf3Wxn_OVoS6_4mT-GPeLXMk6kfEP-QGYx1wVLkmwDC4soMvuCb_MSHLTxItm2-uydsmwpHyT8m3biSzQAYVpqfYftUDZl8Ru8RfLmH-PRPzh8D54Df2MVVY3x5kJyX-lye63VoWIjaJQVlLImeL8jHVxiWhY2C5HKHCONXG2CNJES61sN9DNdc4QrEjAce6H8d14hDvwONdatfxDApaiUL44Q_xGzFJMPkSerchklOswWGqcJ_expnmeRckGYaHeJDE44V5Ck6UPNSPrw-R79c-Q8&enc=deflate
-	⚠ Please be aware that this chart is not an official demo of Apache ECharts but is made by user-generated code.
--->
 <!DOCTYPE html>
-<html lang="en" style="height: 100%">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8" />
+  <title>План-факт прокладки кабеля (15.12 – 26.12.2026)</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #070C17; color: #E2E8F0; font-family: system-ui, sans-serif; padding: 20px; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+    .card { width: 100%; max-width: 1560px; background: #0B1220; border: 1px solid #1E293B; border-radius: 14px; padding: 18px 14px 10px; }
+    .head { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 10px; border-bottom: 1px solid #1E293B; margin-bottom: 6px; }
+    .title { font-size: 17px; font-weight: 700; color: #F8FAFC; }
+    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #1E293B; color: #94A3B8; }
+    .box { width: 100%; height: 720px; }
+  </style>
 </head>
-<body style="height: 100%; margin: 0">
-  <div id="container" style="height: 100%"></div>
+<body>
 
-  
-  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
-  
-  <!-- Uncomment this line if you want to dataTool extension
-  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
-  -->
-  <!-- Uncomment this line if you want to use gl extension
-  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
-  -->
-  <!-- Uncomment this line if you want to echarts-stat extension
-  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
-  -->
-  <!-- Uncomment this line if you want to echarts-graph-modularity extension
-  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
-  -->
-  <!-- Uncomment this line if you want to use map
-  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
-  -->
-  <!-- Uncomment these two lines if you want to use bmap extension
-  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
-  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
-  -->
+<div class="card"><div class="head"><div class="title">1. Сводный план-факт: ТКС + ДЭЛС (15.12 – 26.12.2026)</div><div class="badge">План: 132 908 м | Факт на 22.12: 106 894 м (80.4%)</div></div><div id="c-all" class="box"></div></div>
+<div class="card"><div class="head"><div class="title">2. Подрядчик ТКС: план-факт по дням и трассам (15.12 – 26.12.2026)</div><div class="badge">План: 63 684 м | Факт на 22.12: 47 989 м (75.4%)</div></div><div id="c-tks" class="box"></div></div>
+<div class="card"><div class="head"><div class="title">3. Подрядчик ДЭЛС: план-факт по дням и трассам (15.12 – 26.12.2026)</div><div class="badge">План: 69 224 м | Факт на 22.12: 58 918 м (85.1%)</div></div><div id="c-dels" class="box"></div></div>
 
-  <script type="text/javascript">
-    var dom = document.getElementById('container');
-    var myChart = echarts.init(dom, null, {
-      renderer: 'canvas',
-      useDirtyRect: false
-    });
-    var app = {};
-    
-    var option;
-
-    // ======================= DATA =======================
-const dates    = ['15.12','16.12','17.12','18.12','19.12','20.12',
-                  '21.12','22.12','23.12','24.12','25.12','26.12'];
-const weekends = [4, 5, 11];
-const delsPlan = [1085, 2000, 1700, 1610, 2000, 2000, 2456, 2000, 2000, 2000, 2000, 1523];
-
-const factsData = [
-  [{name:'215-907',     value:450,  color:'#3B82F6'}],
-  [{name:'DataPro-931', value:610,  color:'#60A5FA'},
-   {name:'215-907',     value:1034, color:'#3B82F6'},
-   {name:'351-372',     value:560,  color:'#1D4ED8'}],
-  [{name:'215-907',     value:520,  color:'#3B82F6'},
-   {name:'351-372',     value:1640, color:'#1D4ED8'}],
-  [{name:'НТВ-215',     value:370,  color:'#06B6D4'},
-   {name:'351-372',     value:1586, color:'#1D4ED8'}],
-  [{name:'351-372',     value:545,  color:'#1D4ED8'}],
-  [{name:'215-907',     value:929,  color:'#3B82F6'},
-   {name:'351-372',     value:1599, color:'#1D4ED8'}],
-  [{name:'215-907',     value:290,  color:'#3B82F6'},
-   {name:'351-372',     value:1105, color:'#1D4ED8'}],
-  [{name:'ENKA-907',    value:100,  color:'#22D3EE'},
-   {name:'351-372',     value:744,  color:'#1D4ED8'}]
-];
-
-const factStart = 46836;
-const totalPlan = 69224;
-
-// ==================== COMPUTED ====================
-const dailyFacts = factsData.map(ts => ts.reduce((s, t) => s + t.value, 0));
-
-const cumFact8 = [];
-let acc = factStart;
-dailyFacts.forEach(v => { acc += v; cumFact8.push(acc); });
-
-const cumFactRest = [];
-let acc2 = cumFact8[7];
-delsPlan.slice(8).forEach(v => { acc2 += v; cumFactRest.push(acc2); });
-
-const cumFact = [...cumFact8, ...cumFactRest];
-
-const cumIdeal = [];
-let acc3 = factStart;
-delsPlan.forEach(v => { acc3 += v; cumIdeal.push(acc3); });
-
-const gap = delsPlan.slice(0, 8).reduce((a, b) => a + b, 0)
-          - dailyFacts.reduce((a, b) => a + b, 0);
-
-// ==================== HELPERS ====================
+<script>
+const dates = ['15.12','16.12','17.12','18.12','19.12','20.12','21.12','22.12','23.12','24.12','25.12','26.12'];
+const weekends =;
 const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-// ==================== TRACK SERIES ====================
-const tracks = ['DataPro-931','215-907','351-372','НТВ-215','ENKA-907'];
-const trackColors = {
-  'DataPro-931':'#60A5FA',
-  '215-907':'#3B82F6',
-  '351-372':'#1D4ED8',
-  'НТВ-215':'#06B6D4',
-  'ENKA-907':'#22D3EE'
-};
+function makeOption(c) {
+  const dailyF = c.facts.map(d => d.reduce((s, t) => s + t.v, 0));
+  let a = c.start, b = c.start;
+  const cumPast = dailyF.map(v => a += v);
+  let last = cumPast.at(-1);
+  const cumFact = cumPast.concat(c.plan.slice(c.facts.length).map(v => last += v));
+  const cumIdeal = c.plan.map(v => b += v);
+  const gap = c.plan.slice(0, c.facts.length).reduce((s, v) => s + v, 0) - dailyF.reduce((s, v) => s + v, 0);
 
-const trackSeries = tracks.map(t => ({
-  name: t,
-  type: 'bar',
-  stack: 'fact',
-  xAxisIndex: 0,
-  yAxisIndex: 0,
-  barWidth: '28%',
-  itemStyle: { color: trackColors[t] },
-  emphasis: {
-    focus: 'series',
-    itemStyle: { shadowBlur: 12, shadowColor: trackColors[t] }
-  },
-  label: {
-    show: true,
-    position: 'inside',
-    formatter: p => p.value >= 300 ? t : '',
-    color: '#FFFFFF',
-    fontSize: 9,
-    fontWeight: 'bold'
-  },
-  data: dates.map((_, i) => {
-    if (i >= 8) return null;
-    const found = factsData[i].find(dt => dt.name === t);
-    return found ? found.value : 0;
-  })
-}));
+  const tSeries = c.tracks.map(t => ({
+    name: t, type: 'bar', stack: 'f', xAxisIndex: 0, yAxisIndex: 0, barWidth: '28%',
+    itemStyle: { color: c.colors[t] }, emphasis: { focus: 'series' },
+    label: { show: true, position: 'inside', formatter: p => p.value >= 300 ? t : '', color: '#FFF', fontSize: 9, fontWeight: 'bold' },
+    data: dates.map((_, i) => i >= c.facts.length ? null : (c.facts[i].find(x => x.n === t)?.v || 0))
+  }));
 
-// ==================== OPTION ====================
-option = {
-  backgroundColor: '#0B1220',
-  animationDuration: 1200,
-  animationEasing: 'cubicOut',
-
-  // Две сетки: верхняя — план/факт, нижняя — накопительный прогресс
-  grid: [
-    { left: 80, right: 40, top: 80, height: '36%' },
-    { left: 80, right: 40, top: '56%', height: '37%' }
-  ],
-
-  // Синхронизация оси X и тултипов между сетками
-  axisPointer: {
-    link: [{ xAxisIndex: 'all' }]
-  },
-
-  tooltip: {
-    trigger: 'axis',
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
-    borderWidth: 1,
-    textStyle: { color: '#E2E8F0', fontSize: 12 },
-    formatter: params => {
-      const idx = params[0].dataIndex;
-      const axisIdx = params[0].axisIndex;
-
-      // Верхняя сетка
-      if (axisIdx === 0) {
-        let html = `<div style="font-weight:700;margin-bottom:8px;font-size:13px">${dates[idx]}</div>`;
-        html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                   <span style="color:#94A3B8">План</span>
-                   <span style="color:#60A5FA;font-weight:700">${fmt(delsPlan[idx])} м</span>
-                 </div>`;
-        if (idx < 8) {
-          html += `<div style="margin-top:8px;color:#94A3B8;font-size:11px">Факт по трассам:</div>`;
-          factsData[idx].forEach(t => {
-            html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                       <span style="color:${t.color}">● ${t.name}</span>
-                       <span style="font-weight:600">${fmt(t.value)} м</span>
-                     </div>`;
-          });
-          const tot = dailyFacts[idx];
-          const pct = (tot / delsPlan[idx] * 100).toFixed(0);
-          html += `<div style="margin-top:8px;padding-top:8px;border-top:1px solid #334155;
-                             display:flex;justify-content:space-between;gap:24px">
-                     <span style="font-weight:700">Итого</span>
-                     <span style="font-weight:700;color:${tot >= delsPlan[idx] ? '#4ADE80' : '#FBBF24'}">
-                       ${fmt(tot)} м (${pct}%)
-                     </span>
-                   </div>`;
+  return {
+    backgroundColor: '#0B1220', animationDuration: 900,
+    grid: [{ left: 80, right: 40, top: 64, height: '35%' }, { left: 80, right: 40, top: '55%', height: '38%' }],
+    axisPointer: { link: [{ xAxisIndex: 'all' }] },
+    tooltip: {
+      trigger: 'axis', backgroundColor: '#0F172A', borderColor: '#334155', textStyle: { color: '#E2E8F0', fontSize: 12 },
+      formatter: ps => {
+        const i = ps[0].dataIndex;
+        if (ps[0].axisIndex === 0) {
+          let h = `<b>${dates[i]}</b><br>План: <b style="color:${c.pCol[0]}">${fmt(c.plan[i])} м</b>`;
+          if (i < c.facts.length) {
+            h += '<br><span style="color:#94A3B8;font-size:11px">Факт:</span>';
+            c.facts[i].forEach(t => h += `<br><span style="color:${t.c}">●</span> ${t.n}: <b>${fmt(t.v)} м</b>`);
+            const tot = dailyF[i], pct = (tot / c.plan[i] * 100).toFixed(0);
+            h += `<hr style="border-color:#334155;margin:4px 0">Итого: <b style="color:${tot >= c.plan[i] ? '#4ADE80' : '#FBBF24'}">${fmt(tot)} м (${pct}%)</b>`;
+          }
+          return h;
         }
-        return html;
-      }
-
-      // Нижняя сетка
-      const f = cumFact[idx];
-      const p = cumIdeal[idx];
-      const d = f - p;
-      let html = `<div style="font-weight:700;margin-bottom:8px;font-size:13px">${dates[idx]}</div>`;
-      html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                 <span style="color:#94A3B8">Факт / прогноз</span>
-                 <span style="color:#60A5FA;font-weight:700">${fmt(f)} м</span>
-               </div>`;
-      html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                 <span style="color:#94A3B8">Идеальный план</span>
-                 <span style="color:#CBD5E1;font-weight:600">${fmt(p)} м</span>
-               </div>`;
-      html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                 <span style="color:#94A3B8">Отклонение</span>
-                 <span style="color:${d >= 0 ? '#4ADE80' : '#F87171'};font-weight:700">
-                   ${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} м
-                 </span>
-               </div>`;
-      html += `<div style="display:flex;justify-content:space-between;gap:24px">
-                 <span style="color:#94A3B8">Выполнение</span>
-                 <span style="font-weight:700">${(f / totalPlan * 100).toFixed(1)}%</span>
-               </div>`;
-      return html;
-    }
-  },
-
-  // ==================== XAXIS ====================
-  xAxis: [
-    {
-      type: 'category',
-      data: dates,
-      gridIndex: 0,
-      axisLine: { lineStyle: { color: '#1E293B' } },
-      axisTick: { show: false },
-      axisLabel: { color: '#94A3B8', fontSize: 11, fontWeight: 'bold', margin: 12 }
-    },
-    {
-      type: 'category',
-      data: dates,
-      gridIndex: 1,
-      axisLine: { lineStyle: { color: '#1E293B' } },
-      axisTick: { show: false },
-      axisLabel: { color: '#94A3B8', fontSize: 11, fontWeight: 'bold', margin: 12 }
-    }
-  ],
-
-  // ==================== YAXIS ====================
-  yAxis: [
-    {
-      type: 'value',
-      gridIndex: 0,
-      max: 3500,
-      axisLabel: { formatter: v => fmt(v), color: '#64748B', fontSize: 11 },
-      splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } },
-      axisLine: { show: false },
-      axisTick: { show: false },
-      name: 'Метры в сутки',
-      nameTextStyle: { color: '#64748B', fontSize: 11 }
-    },
-    {
-      type: 'value',
-      gridIndex: 1,
-      min: 42000,
-      max: 76000,
-      interval: 5000,
-      axisLabel: { formatter: v => fmt(v), color: '#64748B', fontSize: 11 },
-      splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } },
-      axisLine: { show: false },
-      axisTick: { show: false },
-      name: 'Накопительно, м',
-      nameTextStyle: { color: '#64748B', fontSize: 11 }
-    }
-  ],
-
-  // ==================== LEGEND ====================
-  legend: {
-    data: ['План ДЭЛС', 'DataPro-931', '215-907', '351-372', 'НТВ-215', 'ENKA-907', 'Факт (итог)'],
-    top: 10,
-    textStyle: { color: '#94A3B8', fontSize: 11 },
-    selectedMode: 'multiple'
-  },
-
-  // ==================== SERIES ====================
-  series: [
-    // ---- Верхняя сетка: план ----
-    {
-      name: 'План ДЭЛС',
-      type: 'bar',
-      xAxisIndex: 0,
-      yAxisIndex: 0,
-      barWidth: '28%',
-      barGap: '20%',
-      itemStyle: {
-        color: p => p.dataIndex < 8 ? '#60A5FA' : '#3B82F6',
-        borderRadius: [3, 3, 0, 0]
-      },
-      label: {
-        show: true,
-        position: 'top',
-        formatter: p => p.dataIndex < 8 ? `План\n${fmt(p.value)}` : fmt(p.value),
-        color: '#94A3B8',
-        fontSize: 9.5,
-        fontWeight: 'bold',
-        distance: 4,
-        lineHeight: 12
-      },
-      data: delsPlan,
-      markArea: {
-        silent: true,
-        data: [
-          ...weekends.map(i => [
-            { xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } },
-            { xAxis: dates[i] }
-          ]),
-          [{ xAxis: dates[0], itemStyle: { color: 'rgba(59,130,246,0.025)' } }, { xAxis: dates[7] }],
-          [{ xAxis: dates[8], itemStyle: { color: 'rgba(245,158,11,0.025)' } }, { xAxis: dates[11] }]
-        ]
+        const f = cumFact[i], p = cumIdeal[i], d = f - p;
+        return `<b>${dates[i]}</b><br>Факт/прогноз: <b style="color:${c.lCol}">${fmt(f)} м</b><br>Идеал. план: <b>${fmt(p)} м</b><br>Отклонение: <b style="color:${d >= 0 ? '#4ADE80' : '#F87171'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} м</b><br>Выполнение: <b>${(f / c.tot * 100).toFixed(1)}%</b>`;
       }
     },
-
-    // ---- Верхняя сетка: факт по трассам ----
-    ...trackSeries,
-
-    // ---- Верхняя сетка: итог факта ----
-    {
-      name: 'Факт (итог)',
-      type: 'scatter',
-      xAxisIndex: 0,
-      yAxisIndex: 0,
-      symbolSize: 1,
-      itemStyle: { color: 'transparent' },
-      tooltip: { show: false },
-      data: dates.map((_, i) => i < 8 ? [i, dailyFacts[i] + 60] : null),
-      label: {
-        show: true,
-        position: 'top',
-        distance: 6,
-        formatter: p => {
-          const i = p.dataIndex;
-          const pct = (dailyFacts[i] / delsPlan[i] * 100).toFixed(0);
-          return `${fmt(dailyFacts[i])}\n(${pct}%)`;
-        },
-        color: '#F1F5F9',
-        fontSize: 9.5,
-        fontWeight: 'bold',
-        backgroundColor: '#1E293B',
-        borderColor: '#334155',
-        borderWidth: 1,
-        borderRadius: 4,
-        padding: [3, 5],
-        lineHeight: 12
+    xAxis: [0, 1].map(g => ({ type: 'category', data: dates, gridIndex: g, axisLine: { lineStyle: { color: '#1E293B' } }, axisTick: { show: false }, axisLabel: { color: '#94A3B8', fontSize: 11, fontWeight: 'bold', margin: 10 } })),
+    yAxis: [
+      { type: 'value', gridIndex: 0, max: c.yTop, axisLabel: { formatter: fmt, color: '#64748B', fontSize: 11 }, splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } }, name: 'Метры/сут', nameTextStyle: { color: '#64748B', fontSize: 11 } },
+      { type: 'value', gridIndex: 1, min: c.yMin, max: c.yMax, interval: c.yStep, axisLabel: { formatter: fmt, color: '#64748B', fontSize: 11 }, splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } }, name: 'Накопительно, м', nameTextStyle: { color: '#64748B', fontSize: 11 } }
+    ],
+    legend: { data: ['План', ...c.tracks, 'Факт (итог)'], top: 6, textStyle: { color: '#94A3B8', fontSize: 11 } },
+    series: [
+      {
+        name: 'План', type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: '28%', barGap: '20%',
+        itemStyle: { color: p => p.dataIndex < c.facts.length ? c.pCol[0] : c.pCol[1], borderRadius: [3, 3, 0, 0] },
+        label: { show: true, position: 'top', formatter: p => p.dataIndex < c.facts.length ? `План\n${fmt(p.value)}` : fmt(p.value), color: '#94A3B8', fontSize: 9, fontWeight: 'bold', distance: 4, lineHeight: 11 },
+        data: c.plan,
+        markArea: { silent: true, data: weekends.map(i => [{ xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } }, { xAxis: dates[i] }]) }
       },
-      z: 10
-    },
-
-    // ---- Нижняя сетка: идеальный план (подписи НАД линией) ----
-    {
-      name: 'Идеальный план',
-      type: 'line',
-      xAxisIndex: 1,
-      yAxisIndex: 1,
-      data: cumIdeal,
-      lineStyle: { color: '#64748B', type: 'dashed', width: 1.5 },
-      itemStyle: { color: '#64748B' },
-      symbol: 'circle',
-      symbolSize: 4,
-      areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(248,113,113,0.18)' },
-          { offset: 1, color: 'rgba(248,113,113,0.01)' }
-        ])
-      },
-      label: {
-        show: true,
-        position: 'top',
-        distance: 9,
-        formatter: p => `План ${fmt(p.value)}`,
-        color: '#CBD5E1',
-        fontSize: 8.8,
-        fontWeight: 'bold',
-        backgroundColor: 'rgba(30,41,59,0.92)',
-        borderColor: '#475569',
-        borderWidth: 1,
-        borderRadius: 3,
-        padding: [2, 4]
-      },
-      labelLayout: {
-        moveOverlap: 'shiftY'
-      },
-      z: 2,
-      markLine: {
-        silent: true,
-        data: [{ yAxis: totalPlan }],
-        lineStyle: { color: '#EF4444', type: 'dashed', width: 1.5 },
+      ...tSeries,
+      {
+        name: 'Факт (итог)', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, symbolSize: 1, itemStyle: { color: 'transparent' }, tooltip: { show: false },
+        data: dates.map((_, i) => i < c.facts.length ? [i, dailyF[i] + Math.round(c.yTop * 0.018)] : null),
         label: {
-          formatter: `Общий план: ${fmt(totalPlan)} м`,
-          position: 'insideStartTop',
-          color: '#F87171',
-          fontSize: 10.5,
-          fontWeight: 'bold',
-          distance: [4, 4]
-        }
+          show: true, position: 'top', distance: 5,
+          formatter: p => `${fmt(dailyF[p.dataIndex])}\n(${(dailyF[p.dataIndex] / c.plan[p.dataIndex] * 100).toFixed(0)}%)`,
+          color: '#F1F5F9', fontSize: 9, fontWeight: 'bold', backgroundColor: '#1E293B', borderColor: '#334155', borderWidth: 1, borderRadius: 4, padding:, lineHeight: 11
+        }, z: 10
       },
-      markArea: {
-        silent: true,
-        data: weekends.map(i => [
-          { xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } },
-          { xAxis: dates[i] }
-        ])
+      {
+        name: 'Идеальный план', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: cumIdeal,
+        lineStyle: { color: '#64748B', type: 'dashed', width: 1.5 }, itemStyle: { color: '#64748B' }, symbol: 'circle', symbolSize: 4,
+        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(248,113,113,0.18)' }, { offset: 1, color: 'rgba(248,113,113,0.01)' }]) },
+        label: { show: true, position: 'top', distance: 8, formatter: p => `План ${fmt(p.value)}`, color: '#CBD5E1', fontSize: 8.5, fontWeight: 'bold', backgroundColor: 'rgba(30,41,59,0.9)', borderColor: '#475569', borderWidth: 1, borderRadius: 3, padding: [2, 4] },
+        labelLayout: { moveOverlap: 'shiftY' }, z: 2,
+        markLine: { silent: true, data: [{ yAxis: c.tot }], lineStyle: { color: '#EF4444', type: 'dashed', width: 1.5 }, label: { formatter: `Общий план: ${fmt(c.tot)} м`, position: 'insideStartTop', color: '#F87171', fontSize: 10, fontWeight: 'bold' } },
+        markArea: { silent: true, data: weekends.map(i => [{ xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } }, { xAxis: dates[i] }]) }
+      },
+      {
+        name: 'Факт + прогноз', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: cumFact,
+        lineStyle: { color: c.lCol, width: 3 }, itemStyle: { color: c.lCol }, symbol: 'circle', symbolSize: 7,
+        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: c.aCol[0] }, { offset: 1, color: c.aCol[1] }]) },
+        label: { show: true, position: 'bottom', distance: 8, formatter: p => `${fmt(p.value)} м\n(${(p.value / c.tot * 100).toFixed(1)}%)`, color: '#F8FAFC', fontSize: 8.5, fontWeight: 'bold', backgroundColor: c.bBg, borderColor: c.bBd, borderWidth: 1, borderRadius: 3, padding:, lineHeight: 11 },
+        labelLayout: { moveOverlap: 'shiftY' }, z: 4
+      },
+      { name: 'Точки факта', type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: cumFact.slice(0, c.facts.length).map((v, i) => [dates[i], v]), symbolSize: 9, itemStyle: { color: '#FBBF24', borderColor: '#0B1220', borderWidth: 2 }, tooltip: { show: false }, z: 6 },
+      { name: 'Разрыв', type: 'line', xAxisIndex: 1, yAxisIndex: 1, symbolSize: 0, tooltip: { show: false }, data: [[dates[11], cumFact[11]], [dates[11], c.tot]], lineStyle: { color: '#EF4444', width: 2.5 }, z: 5 },
+      {
+        name: 'Дефицит', type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: [[dates[11], c.defY]], symbolSize: 0, tooltip: { show: false },
+        label: { show: true, position: 'top', formatter: `${c.defLbl}\n(15–22.12)\n−${fmt(gap)} м`, color: '#FEE2E2', fontSize: 10, fontWeight: 'bold', backgroundColor: 'rgba(127,29,29,0.94)', borderColor: '#EF4444', borderWidth: 1, borderRadius: 6, padding:, lineHeight: 13, align: 'center' }, z: 20
       }
-    },
+    ]
+  };
+}
+const delsP =;
+const tksP  =;
+const f = (n, v, c) => ({ n, v, c });
 
-    // ---- Нижняя сетка: факт + прогноз (подписи ПОД линией) ----
-    {
-      name: 'Факт + прогноз',
-      type: 'line',
-      xAxisIndex: 1,
-      yAxisIndex: 1,
-      data: cumFact,
-      lineStyle: { color: '#3B82F6', width: 3 },
-      itemStyle: { color: '#3B82F6' },
-      symbol: 'circle',
-      symbolSize: 7,
-      areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(59,130,246,0.22)' },
-          { offset: 1, color: 'rgba(59,130,246,0.02)' }
-        ])
-      },
-      label: {
-        show: true,
-        position: 'bottom',
-        distance: 9,
-        formatter: p => {
-          const val = p.value;
-          const pct = (val / totalPlan * 100).toFixed(1);
-          return `${fmt(val)} м\n(${pct}%)`;
-        },
-        color: '#EFF6FF',
-        fontSize: 8.8,
-        fontWeight: 'bold',
-        backgroundColor: 'rgba(29,78,216,0.88)',
-        borderColor: '#60A5FA',
-        borderWidth: 1,
-        borderRadius: 3,
-        padding: [2, 4],
-        lineHeight: 11
-      },
-      labelLayout: {
-        moveOverlap: 'shiftY'
-      },
-      z: 4
-    },
+const charts = [
+  { id: 'c-all', opt: makeOption({
+    plan: delsP.map((v, i) => v + tksP[i]), start: 73457, tot: 132908,
+    facts: [
+      [f('ДЭЛС',450,'#3B82F6'), f('ТКС',1944,'#10B981')], [f('ДЭЛС',2204,'#3B82F6'), f('ТКС',1631,'#10B981')],
+      [f('ДЭЛС',2160,'#3B82F6'), f('ТКС',1782,'#10B981')], [f('ДЭЛС',1956,'#3B82F6'), f('ТКС',1425,'#10B981')],
+      [f('ДЭЛС',545,'#3B82F6'),  f('ТКС',4930,'#10B981')], [f('ДЭЛС',2528,'#3B82F6'), f('ТКС',805,'#10B981')],
+      [f('ДЭЛС',1395,'#3B82F6'), f('ТКС',3599,'#10B981')], [f('ДЭЛС',844,'#3B82F6'),  f('ТКС',3581,'#10B981')]
+    ],
+    tracks: ['ДЭЛС','ТКС'], colors: { 'ДЭЛС':'#3B82F6', 'ТКС':'#10B981' }, pCol: ['#94A3B8','#64748B'],
+    lCol: '#818CF8', aCol: ['rgba(129,140,248,0.22)','rgba(129,140,248,0.02)'], bBg: 'rgba(67,56,202,0.88)', bBd: '#818CF8',
+    yTop: 7600, yMin: 65000, yMax: 148000, yStep: 15000, defLbl: 'Общий дефицит', defY: 94000
+  })},
+  { id: 'c-tks', opt: makeOption({
+    plan: tksP, start: 27072, tot: 63684,
+    facts: [
+      [f('316-351',1017,'#059669'), f('963-215',927,'#34D399')],
+      [f('316-351',651,'#059669'),  f('923-963',286,'#10B981'), f('963-215',694,'#34D399')],
+      [f('316-351',1348,'#059669'), f('923-963',281,'#10B981'), f('963-215',153,'#34D399')],
+      [f('316-351',1041,'#059669'), f('923-963',384,'#10B981')],
+      [f('372-923',4930,'#047857')], [f('372-923',805,'#047857')],
+      [f('316-351',1138,'#059669'), f('372-923',1311,'#047857'), f('923-963',866,'#10B981'), f('963-215',284,'#34D399')],
+      [f('316-351',680,'#059669'),  f('372-923',2773,'#047857'), f('923-963',128,'#10B981')]
+    ],
+    tracks: ['316-351','372-923','923-963','963-215'], colors: { '316-351':'#059669','372-923':'#047857','923-963':'#10B981','963-215':'#34D399' },
+    pCol: ['#6EE7B7','#10B981'], lCol: '#10B981', aCol: ['rgba(16,185,129,0.22)','rgba(16,185,129,0.02)'], bBg: 'rgba(6,95,70,0.88)', bBd: '#34D399',
+    yTop: 6000, yMin: 22000, yMax: 72000, yStep: 10000, defLbl: 'Дефицит ТКС', defY: 36000
+  })},
+  { id: 'c-dels', opt: makeOption({
+    plan: delsP, start: 46836, tot: 69224,
+    facts: [
+      [f('215-907',450,'#3B82F6')],
+      [f('DataPro-931',610,'#60A5FA'), f('215-907',1034,'#3B82F6'), f('351-372',560,'#1D4ED8')],
+      [f('215-907',520,'#3B82F6'), f('351-372',1640,'#1D4ED8')],
+      [f('НТВ-215',370,'#06B6D4'), f('351-372',1586,'#1D4ED8')],
+      [f('351-372',545,'#1D4ED8')],
+      [f('215-907',929,'#3B82F6'), f('351-372',1599,'#1D4ED8')],
+      [f('215-907',290,'#3B82F6'), f('351-372',1105,'#1D4ED8')],
+      [f('ENKA-907',100,'#22D3EE'), f('351-372',744,'#1D4ED8')]
+    ],
+    tracks: ['DataPro-931','215-907','351-372','НТВ-215','ENKA-907'], colors: { 'DataPro-931':'#60A5FA','215-907':'#3B82F6','351-372':'#1D4ED8','НТВ-215':'#06B6D4','ENKA-907':'#22D3EE' },
+    pCol: ['#60A5FA','#3B82F6'], lCol: '#3B82F6', aCol: ['rgba(59,130,246,0.22)','rgba(59,130,246,0.02)'], bBg: 'rgba(29,78,216,0.88)', bBd: '#60A5FA',
+    yTop: 3500, yMin: 42000, yMax: 76000, yStep: 5000, defLbl: 'Дефицит ДЭЛС', defY: 51500
+  })}
+].map(x => { const ch = echarts.init(document.getElementById(x.id)); ch.setOption(x.opt); return ch; });
 
-    // ---- Нижняя сетка: золотые маркеры факта 15–22.12 ----
-    {
-      name: 'Факт (15–22.12)',
-      type: 'scatter',
-      xAxisIndex: 1,
-      yAxisIndex: 1,
-      data: cumFact.slice(0, 8).map((v, i) => [dates[i], v]),
-      symbolSize: 10,
-      itemStyle: { color: '#FBBF24', borderColor: '#0B1220', borderWidth: 2 },
-      tooltip: { show: false },
-      z: 6
-    },
-
-    // ---- Нижняя сетка: вертикальный разрыв дефицита на 26.12 ----
-    {
-      name: 'Разрыв на 26.12',
-      type: 'scatter',
-      xAxisIndex: 1,
-      yAxisIndex: 1,
-      symbolSize: 0,
-      tooltip: { show: false },
-      data: [[dates[11], cumFact[11]], [dates[11], totalPlan]],
-      lineStyle: { color: '#EF4444', width: 2.5, type: 'solid' },
-      z: 5
-    },
-
-    // ---- Нижняя сетка: окошко дефицита НИЖЕ линии тренда ----
-    {
-      name: 'Дефицит',
-      type: 'scatter',
-      xAxisIndex: 1,
-      yAxisIndex: 1,
-      data: [[dates[11], 51500]],
-      symbolSize: 0,
-      tooltip: { show: false },
-      label: {
-        show: true,
-        position: 'top',
-        distance: 8,
-        formatter: `Дефицит ДЭЛС\n(15–22.12)\n−${fmt(gap)} м`,
-        color: '#FEE2E2',
-        fontSize: 10.5,
-        fontWeight: 'bold',
-        backgroundColor: 'rgba(127,29,29,0.94)',
-        borderColor: '#EF4444',
-        borderWidth: 1,
-        borderRadius: 6,
-        padding: [7, 11],
-        lineHeight: 14,
-        align: 'center'
-      },
-      z: 20
-    }
-  ]
-};
-
-    if (option && typeof option === 'object') {
-      myChart.setOption(option);
-    }
-
-    window.addEventListener('resize', myChart.resize);
-  </script>
+window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+</script>
 </body>
 </html>
