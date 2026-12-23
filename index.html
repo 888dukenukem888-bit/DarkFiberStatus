@@ -1,168 +1,664 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <title>План-факт прокладки кабеля (15.12 – 26.12.2026)</title>
-  <script src="https://jsdelivr.net"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #070C17; color: #E2E8F0; font-family: system-ui, sans-serif; padding: 20px; display: flex; flex-direction: column; gap: 24px; align-items: center; }
-    .card { width: 100%; max-width: 1560px; background: #0B1220; border: 1px solid #1E293B; border-radius: 14px; padding: 18px 14px 10px; }
-    .head { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 10px; border-bottom: 1px solid #1E293B; margin-bottom: 6px; }
-    .title { font-size: 17px; font-weight: 700; color: #F8FAFC; }
-    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #1E293B; color: #94A3B8; }
-    .box { width: 100%; height: 720px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План-факт прокладки кабеля: ДЭЛС и ТКС</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+    padding: 16px 24px 48px;
+  }
+  .page { max-width: 1540px; margin: 0 auto; }
+  .chart-block {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 12px 16px 8px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .chart-box {
+    width: 100%;
+    height: 780px;
+  }
+</style>
 </head>
 <body>
-
-<div class="card"><div class="head"><div class="title">1. Сводный план-факт: ТКС + ДЭЛС (15.12 – 26.12.2026)</div><div class="badge">План: 132 908 м | Факт на 22.12: 106 894 м (80.4%)</div></div><div id="c-all" class="box"></div></div>
-<div class="card"><div class="head"><div class="title">2. Подрядчик ТКС: план-факт по дням и трассам (15.12 – 26.12.2026)</div><div class="badge">План: 63 684 м | Факт на 22.12: 47 989 м (75.4%)</div></div><div id="c-tks" class="box"></div></div>
-<div class="card"><div class="head"><div class="title">3. Подрядчик ДЭЛС: план-факт по дням и трассам (15.12 – 26.12.2026)</div><div class="badge">План: 69 224 м | Факт на 22.12: 58 918 м (85.1%)</div></div><div id="c-dels" class="box"></div></div>
+<div class="page">
+  <div class="chart-block"><div id="chartCombined" class="chart-box"></div></div>
+  <div class="chart-block"><div id="chartTkc" class="chart-box"></div></div>
+  <div class="chart-block"><div id="chartDels" class="chart-box"></div></div>
+</div>
 
 <script>
-const dates = ['15.12','16.12','17.12','18.12','19.12','20.12','21.12','22.12','23.12','24.12','25.12','26.12'];
-const weekends =;
+// ======================= DATA =======================
+const dates = ['15.12','16.12','17.12','18.12','19.12','20.12',
+               '21.12','22.12','23.12','24.12','25.12','26.12'];
+
+// Выходные дни по скриншоту: 20.12, 21.12, 26.12
+const weekends = [5, 6, 11];
+
+// Планы по дням (15.12 - 26.12)
+const planDels = [1085, 2000, 1700, 1610, 2000, 2000, 2456, 2000, 2000, 2000, 2000, 1523];
+const planTkc  = [4400, 4380, 3000, 3000, 3000, 2484, 2402, 2400, 2400, 2400, 2400, 2325];
+
+// Факт по дням (15.12 - 22.12)
+const factDels = [450, 2204, 2160, 1956, 545, 2528, 1395, 844];
+const factTkc  = [1944, 1631, 1782, 1425, 4930, 805, 3599, 3581];
+
 const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
-function makeOption(c) {
-  const dailyF = c.facts.map(d => d.reduce((s, t) => s + t.v, 0));
-  let a = c.start, b = c.start;
-  const cumPast = dailyF.map(v => a += v);
-  let last = cumPast.at(-1);
-  const cumFact = cumPast.concat(c.plan.slice(c.facts.length).map(v => last += v));
-  const cumIdeal = c.plan.map(v => b += v);
-  const gap = c.plan.slice(0, c.facts.length).reduce((s, v) => s + v, 0) - dailyF.reduce((s, v) => s + v, 0);
+// Диагональная штриховка для факта (ECharts 5 decal)
+const hatchDecal = {
+  symbol: 'rect',
+  symbolSize: 1,
+  color: 'rgba(255, 255, 255, 0.45)',
+  dashArrayX: [1, 0],
+  dashArrayY: [2, 5],
+  rotation: -Math.PI / 4
+};
 
-  const tSeries = c.tracks.map(t => ({
-    name: t, type: 'bar', stack: 'f', xAxisIndex: 0, yAxisIndex: 0, barWidth: '28%',
-    itemStyle: { color: c.colors[t] }, emphasis: { focus: 'series' },
-    label: { show: true, position: 'inside', formatter: p => p.value >= 300 ? t : '', color: '#FFF', fontSize: 9, fontWeight: 'bold' },
-    data: dates.map((_, i) => i >= c.facts.length ? null : (c.facts[i].find(x => x.n === t)?.v || 0))
+// ======================= CONFIGS =======================
+const modes = {
+  combined: {
+    el: 'chartCombined',
+    titleTop: 'План-факт прокладки кабеля по дням и подрядчикам: ДЭЛС и ТКС (15.12 – 26.12.2026)',
+    titleBottom: 'Накопительный прогресс выполнения плана с учётом факта за 15-22.12 (м)',
+    contractors: [
+      { key: 'dels', name: 'ДЭЛС', plan: planDels, fact: factDels, planColor: '#60A5FA', factColor: '#2563EB', tagBg: '#EFF6FF', tagBorder: '#2563EB', tagText: '#1D4ED8' },
+      { key: 'tkc',  name: 'ТКС',  plan: planTkc,  fact: factTkc,  planColor: '#34D399', factColor: '#059669', tagBg: '#ECFDF5', tagBorder: '#059669', tagText: '#047857' }
+    ],
+    totalPlan: 132908,
+    basePlan: 75943,
+    baseFact: 73457,
+    gapLabel: 8136,
+    lineColor: '#2563EB',
+    markerColor: '#2563EB',
+    fillColor: 'rgba(59,130,246,0.14)',
+    yMinCum: 68000,
+    yMaxCum: 140000
+  },
+  tkc: {
+    el: 'chartTkc',
+    titleTop: 'План-факт прокладки кабеля по дням: только ТКС (15.12 – 26.12.2026)',
+    titleBottom: 'Накопительный прогресс выполнения плана ТКС с учётом факта за 15-22.12 (м)',
+    contractors: [
+      { key: 'tkc', name: 'ТКС', plan: planTkc, fact: factTkc, planColor: '#34D399', factColor: '#059669', tagBg: '#ECFDF5', tagBorder: '#059669', tagText: '#047857' }
+    ],
+    totalPlan: 63684,
+    basePlan: 29093,
+    baseFact: 26623,
+    gapLabel: 4569,
+    lineColor: '#059669',
+    markerColor: '#059669',
+    fillColor: 'rgba(16,185,129,0.14)',
+    yMinCum: 24000,
+    yMaxCum: 68000
+  },
+  dels: {
+    el: 'chartDels',
+    titleTop: 'План-факт прокладки кабеля по дням: только ДЭЛС (15.12 – 26.12.2026)',
+    titleBottom: 'Накопительный прогресс выполнения плана ДЭЛС с учётом факта за 15-22.12 (м)',
+    contractors: [
+      { key: 'dels', name: 'ДЭЛС', plan: planDels, fact: factDels, planColor: '#60A5FA', factColor: '#2563EB', tagBg: '#EFF6FF', tagBorder: '#2563EB', tagText: '#1D4ED8' }
+    ],
+    totalPlan: 69224,
+    basePlan: 46850,
+    baseFact: 46834,
+    gapLabel: 3569,
+    lineColor: '#2563EB',
+    markerColor: '#2563EB',
+    fillColor: 'rgba(59,130,246,0.14)',
+    yMinCum: 41000,
+    yMaxCum: 76000
+  }
+};
+
+// ======================= BUILDER =======================
+function buildOption(cfg) {
+  const isCombined = cfg.contractors.length > 1;
+
+  // Дневные суммы плана и факта
+  const dailyPlanTotal = dates.map((_, i) =>
+    cfg.contractors.reduce((s, c) => s + c.plan[i], 0)
+  );
+
+  const dailyFactTotal = dates.map((_, i) => {
+    if (i >= 8) return null;
+    return cfg.contractors.reduce((s, c) => s + c.fact[i], 0);
+  });
+
+  // Накопительные значения
+  const cumIdeal = [];
+  let accPlan = cfg.basePlan;
+  dailyPlanTotal.forEach(v => { accPlan += v; cumIdeal.push(accPlan); });
+
+  const cumFact = [];
+  let accFact = cfg.baseFact;
+  for (let i = 0; i < dates.length; i++) {
+    if (i < 8) {
+      accFact += dailyFactTotal[i];
+    } else {
+      accFact += dailyPlanTotal[i]; // прогноз по плану
+    }
+    cumFact.push(accFact);
+  }
+
+  // --- Верхний график: план (стек) и факт (стек) ---
+  const planSeries = cfg.contractors.map((c, idx) => ({
+    name: `${c.name} (план)`,
+    type: 'bar',
+    stack: 'plan',
+    xAxisIndex: 0,
+    yAxisIndex: 0,
+    barWidth: isCombined ? '26%' : '30%',
+    barGap: '18%',
+    itemStyle: {
+      color: c.planColor,
+      borderColor: '#FFFFFF',
+      borderWidth: 0.5
+    },
+    label: {
+      show: idx === cfg.contractors.length - 1,
+      position: 'top',
+      distance: 4,
+      formatter: p => {
+        const i = p.dataIndex;
+        if (i < 8) return `План\n${fmt(dailyPlanTotal[i])}`;
+        return fmt(dailyPlanTotal[i]);
+      },
+      color: '#1E293B',
+      fontSize: 9.5,
+      fontWeight: 'bold',
+      lineHeight: 12
+    },
+    data: c.plan
   }));
 
-  return {
-    backgroundColor: '#0B1220', animationDuration: 900,
-    grid: [{ left: 80, right: 40, top: 64, height: '35%' }, { left: 80, right: 40, top: '55%', height: '38%' }],
-    axisPointer: { link: [{ xAxisIndex: 'all' }] },
-    tooltip: {
-      trigger: 'axis', backgroundColor: '#0F172A', borderColor: '#334155', textStyle: { color: '#E2E8F0', fontSize: 12 },
-      formatter: ps => {
-        const i = ps[0].dataIndex;
-        if (ps[0].axisIndex === 0) {
-          let h = `<b>${dates[i]}</b><br>План: <b style="color:${c.pCol[0]}">${fmt(c.plan[i])} м</b>`;
-          if (i < c.facts.length) {
-            h += '<br><span style="color:#94A3B8;font-size:11px">Факт:</span>';
-            c.facts[i].forEach(t => h += `<br><span style="color:${t.c}">●</span> ${t.n}: <b>${fmt(t.v)} м</b>`);
-            const tot = dailyF[i], pct = (tot / c.plan[i] * 100).toFixed(0);
-            h += `<hr style="border-color:#334155;margin:4px 0">Итого: <b style="color:${tot >= c.plan[i] ? '#4ADE80' : '#FBBF24'}">${fmt(tot)} м (${pct}%)</b>`;
-          }
-          return h;
-        }
-        const f = cumFact[i], p = cumIdeal[i], d = f - p;
-        return `<b>${dates[i]}</b><br>Факт/прогноз: <b style="color:${c.lCol}">${fmt(f)} м</b><br>Идеал. план: <b>${fmt(p)} м</b><br>Отклонение: <b style="color:${d >= 0 ? '#4ADE80' : '#F87171'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} м</b><br>Выполнение: <b>${(f / c.tot * 100).toFixed(1)}%</b>`;
+  const factSeries = cfg.contractors.map((c, idx) => ({
+    name: `${c.name} (факт)`,
+    type: 'bar',
+    stack: 'fact',
+    xAxisIndex: 0,
+    yAxisIndex: 0,
+    barWidth: isCombined ? '26%' : '30%',
+    itemStyle: {
+      color: c.factColor,
+      borderColor: '#0F172A',
+      borderWidth: 1.1,
+      decal: hatchDecal
+    },
+    label: {
+      show: isCombined,
+      position: 'right',
+      distance: 5,
+      formatter: p => p.value > 0 ? `${c.name}: ${fmt(p.value)}` : '',
+      color: c.tagText,
+      fontSize: 8.5,
+      fontWeight: 'bold',
+      backgroundColor: c.tagBg,
+      borderColor: c.tagBorder,
+      borderWidth: 1,
+      borderRadius: 2,
+      padding: [2, 4]
+    },
+    data: dates.map((_, i) => {
+      if (i >= 8) return null;
+      return c.fact[i];
+    })
+  }));
+
+  // Бейдж «Факт X (Y%)» над факт-баром
+  const factBadgeSeries = {
+    name: 'Факт (итог)',
+    type: 'scatter',
+    xAxisIndex: 0,
+    yAxisIndex: 0,
+    symbolSize: 1,
+    itemStyle: { color: 'transparent' },
+    tooltip: { show: false },
+    data: dates.map((_, i) => {
+      if (i >= 8) return null;
+      return [i, dailyFactTotal[i] + 180];
+    }),
+    label: {
+      show: true,
+      position: 'top',
+      distance: 2,
+      formatter: p => {
+        const i = p.dataIndex;
+        const f = dailyFactTotal[i];
+        const pl = dailyPlanTotal[i];
+        const pct = Math.round(f / pl * 100);
+        return `Факт\n${fmt(f)}\n(${pct}%)`;
+      },
+      color: '#0F172A',
+      fontSize: 9,
+      fontWeight: 'bold',
+      backgroundColor: p => {
+        const i = p.dataIndex;
+        return dailyFactTotal[i] >= dailyPlanTotal[i] ? '#DCFCE7' : '#FEF3C7';
+      },
+      borderColor: p => {
+        const i = p.dataIndex;
+        return dailyFactTotal[i] >= dailyPlanTotal[i] ? '#16A34A' : '#F59E0B';
+      },
+      borderWidth: 1,
+      borderRadius: 3,
+      padding: [3, 5],
+      lineHeight: 11
+    },
+    z: 10
+  };
+
+  // --- Нижний график ---
+  const idealSeries = {
+    name: 'Изначальный план',
+    type: 'line',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: cumIdeal,
+    lineStyle: { color: '#94A3B8', type: 'dashed', width: 1.6 },
+    itemStyle: { color: '#94A3B8' },
+    symbol: 'circle',
+    symbolSize: 4.5,
+    label: {
+      show: true,
+      position: 'top',
+      distance: 8,
+      formatter: p => {
+        const pct = (p.value / cfg.totalPlan * 100).toFixed(1);
+        return `${fmt(p.value)}\n(${pct}%)`;
+      },
+      color: '#64748B',
+      fontSize: 8.5,
+      fontWeight: 'bold',
+      lineHeight: 11
+    },
+    labelLayout: { moveOverlap: 'shiftY' },
+    z: 2,
+    markLine: {
+      silent: true,
+      symbol: 'none',
+      data: [{ yAxis: cfg.totalPlan }],
+      lineStyle: { color: '#EF4444', type: 'dashed', width: 1.5 },
+      label: {
+        formatter: `Общий план (активные участки): ${fmt(cfg.totalPlan)} м (100%)`,
+        position: 'insideStartTop',
+        color: '#DC2626',
+        fontSize: 10.5,
+        fontWeight: 'bold',
+        distance: [4, 4]
       }
     },
-    xAxis: [0, 1].map(g => ({ type: 'category', data: dates, gridIndex: g, axisLine: { lineStyle: { color: '#1E293B' } }, axisTick: { show: false }, axisLabel: { color: '#94A3B8', fontSize: 11, fontWeight: 'bold', margin: 10 } })),
-    yAxis: [
-      { type: 'value', gridIndex: 0, max: c.yTop, axisLabel: { formatter: fmt, color: '#64748B', fontSize: 11 }, splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } }, name: 'Метры/сут', nameTextStyle: { color: '#64748B', fontSize: 11 } },
-      { type: 'value', gridIndex: 1, min: c.yMin, max: c.yMax, interval: c.yStep, axisLabel: { formatter: fmt, color: '#64748B', fontSize: 11 }, splitLine: { lineStyle: { color: '#1E293B', type: 'dashed' } }, name: 'Накопительно, м', nameTextStyle: { color: '#64748B', fontSize: 11 } }
+    markArea: {
+      silent: true,
+      data: weekends.map(i => [
+        { xAxis: dates[i], itemStyle: { color: 'rgba(254,226,226,0.75)' } },
+        { xAxis: dates[i] }
+      ])
+    }
+  };
+
+  const cumFactSeries = {
+    name: 'Факт + прогноз по плану',
+    type: 'line',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: cumFact,
+    lineStyle: { color: cfg.lineColor, width: 3 },
+    itemStyle: { color: cfg.lineColor },
+    symbol: 'circle',
+    symbolSize: 6.5,
+    areaStyle: {
+      color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        { offset: 0, color: cfg.fillColor },
+        { offset: 1, color: 'rgba(255,255,255,0.02)' }
+      ])
+    },
+    label: {
+      show: true,
+      position: 'bottom',
+      distance: 10,
+      formatter: p => {
+        if (p.dataIndex === 7) return ''; // отдельный жёлтый бейдж
+        const pct = (p.value / cfg.totalPlan * 100).toFixed(1);
+        return `${fmt(p.value)}\n(${pct}%)`;
+      },
+      color: '#1E3A8A',
+      fontSize: 8.8,
+      fontWeight: 'bold',
+      backgroundColor: 'rgba(255,255,255,0.88)',
+      borderColor: '#BFDBFE',
+      borderWidth: 1,
+      borderRadius: 3,
+      padding: [2, 4],
+      lineHeight: 11
+    },
+    labelLayout: { moveOverlap: 'shiftY' },
+    z: 4
+  };
+
+  // Золотые маркеры факта 15-22.12
+  const goldMarkers = {
+    name: 'Факт 15-22.12',
+    type: 'scatter',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: cumFact.slice(0, 8).map((v, i) => [dates[i], v]),
+    symbolSize: 9.5,
+    itemStyle: {
+      color: '#F59E0B',
+      borderColor: '#0F172A',
+      borderWidth: 1.3
+    },
+    tooltip: { show: false },
+    z: 6
+  };
+
+  // Жёлтый бейдж на 22.12
+  const badge22 = {
+    name: 'Факт 22.12',
+    type: 'scatter',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: [[dates[7], cumFact[7] - (cfg.yMaxCum - cfg.yMinCum) * 0.065]],
+    symbolSize: 0,
+    tooltip: { show: false },
+    label: {
+      show: true,
+      position: 'bottom',
+      formatter: `Факт 22.12:\n${fmt(cumFact[7])} м (${(cumFact[7] / cfg.totalPlan * 100).toFixed(1)}%)`,
+      color: '#0F172A',
+      fontSize: 9.2,
+      fontWeight: 'bold',
+      backgroundColor: '#FEF3C7',
+      borderColor: '#F59E0B',
+      borderWidth: 1.2,
+      borderRadius: 4,
+      padding: [4, 7],
+      lineHeight: 12
+    },
+    z: 12
+  };
+
+  // Вертикальный красный разрыв на 26.12
+  const gapLine = {
+    name: 'Разрыв на 26.12',
+    type: 'line',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: [
+      [dates[11], cumFact[11]],
+      [dates[11], cfg.totalPlan]
     ],
-    legend: { data: ['План', ...c.tracks, 'Факт (итог)'], top: 6, textStyle: { color: '#94A3B8', fontSize: 11 } },
+    symbol: 'none',
+    lineStyle: { color: '#DC2626', width: 2.5 },
+    tooltip: { show: false },
+    z: 5
+  };
+
+  // Окошко дефицита НИЖЕ линии тренда
+  const deficitBoxY = cfg.baseFact + (cumFact[11] - cfg.baseFact) * 0.42;
+  const deficitBox = {
+    name: 'Дефицит',
+    type: 'scatter',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: [[dates[11], deficitBoxY]],
+    symbolSize: 0,
+    tooltip: { show: false },
+    label: {
+      show: true,
+      position: 'left',
+      distance: 14,
+      formatter: `Дефицит (15-22.12):\n-${fmt(cfg.gapLabel)} м`,
+      color: '#991B1B',
+      fontSize: 10,
+      fontWeight: 'bold',
+      backgroundColor: '#FEE2E2',
+      borderColor: '#EF4444',
+      borderWidth: 1.2,
+      borderRadius: 5,
+      padding: [6, 9],
+      lineHeight: 13,
+      align: 'right'
+    },
+    z: 20
+  };
+
+  // Универсальная подпись «Факт» на 26.12
+  const endLabel = {
+    name: 'Итог 26.12',
+    type: 'scatter',
+    xAxisIndex: 1,
+    yAxisIndex: 1,
+    data: [[dates[11], cumFact[11] + (cfg.yMaxCum - cfg.yMinCum) * 0.045]],
+    symbolSize: 0,
+    tooltip: { show: false },
+    label: {
+      show: true,
+      position: 'top',
+      formatter: `${fmt(cumFact[11])}\n(${(cumFact[11] / cfg.totalPlan * 100).toFixed(1)}%)`,
+      color: '#0F172A',
+      fontSize: 9.5,
+      fontWeight: 'bold',
+      lineHeight: 12
+    },
+    z: 12
+  };
+
+  // --- Легенда ---
+  const topLegendData = [
+    ...cfg.contractors.map(c => `${c.name} (план)`),
+    ...cfg.contractors.map(c => `${c.name} (факт)`),
+    'Выходные дни'
+  ];
+
+  return {
+    backgroundColor: '#FFFFFF',
+    animationDuration: 1000,
+    animationEasing: 'cubicOut',
+
+    title: [
+      {
+        text: cfg.titleTop,
+        left: 12,
+        top: 4,
+        textStyle: { fontSize: 16, fontWeight: 'bold', color: '#0F172A' }
+      },
+      {
+        text: cfg.titleBottom,
+        left: 12,
+        top: 405,
+        textStyle: { fontSize: 15.5, fontWeight: 'bold', color: '#0F172A' }
+      }
+    ],
+
+    grid: [
+      { left: 82, right: 50, top: 68, height: '35%' },
+      { left: 82, right: 50, top: 435, height: '34%' }
+    ],
+
+    axisPointer: {
+      link: [{ xAxisIndex: 'all' }]
+    },
+
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#FFFFFF',
+      borderColor: '#CBD5E1',
+      borderWidth: 1,
+      textStyle: { color: '#0F172A', fontSize: 12 },
+      formatter: params => {
+        const idx = params[0].dataIndex;
+        const axisIdx = params[0].axisIndex;
+        if (axisIdx === 0) {
+          let html = `<b style="font-size:13px">${dates[idx]}</b><br/>`;
+          html += `<div style="display:flex;justify-content:space-between;gap:20px">
+                     <span style="color:#64748B">План всего:</span>
+                     <b>${fmt(dailyPlanTotal[idx])} м</b>
+                   </div>`;
+          cfg.contractors.forEach(c => {
+            html += `<div style="display:flex;justify-content:space-between;gap:20px">
+                       <span>${c.name} план:</span>
+                       <span>${fmt(c.plan[idx])} м</span>
+                     </div>`;
+          });
+          if (idx < 8) {
+            html += `<div style="margin-top:5px;padding-top:5px;border-top:1px solid #E2E8F0">
+                       <b>Факт всего: ${fmt(dailyFactTotal[idx])} м (${Math.round(dailyFactTotal[idx]/dailyPlanTotal[idx]*100)}%)</b>
+                     </div>`;
+            cfg.contractors.forEach(c => {
+              html += `<div style="display:flex;justify-content:space-between;gap:20px">
+                         <span style="color:${c.factColor}">■ ${c.name}:</span>
+                         <span>${fmt(c.fact[idx])} м</span>
+                       </div>`;
+            });
+          }
+          return html;
+        }
+        const f = cumFact[idx];
+        const p = cumIdeal[idx];
+        const d = f - p;
+        return `
+          <b style="font-size:13px">${dates[idx]}</b><br/>
+          <div>Идеальный план: <b>${fmt(p)} м</b></div>
+          <div>Факт / прогноз: <b>${fmt(f)} м</b> (${(f/cfg.totalPlan*100).toFixed(1)}%)</div>
+          <div style="color:${d>=0?'#16A34A':'#DC2626'}">
+            Отклонение: <b>${d>=0?'+':'−'}${fmt(Math.abs(d))} м</b>
+          </div>
+        `;
+      }
+    },
+
+    legend: [
+      {
+        data: topLegendData,
+        top: 36,
+        right: 40,
+        itemWidth: 16,
+        itemHeight: 10,
+        textStyle: { fontSize: 11, color: '#334155' }
+      },
+      {
+        data: ['Изначальный план', 'Факт + прогноз по плану', 'Зона отставания (дефицит)', 'Выходные дни'],
+        bottom: 4,
+        left: 'center',
+        itemWidth: 16,
+        itemHeight: 10,
+        textStyle: { fontSize: 11, color: '#334155' }
+      }
+    ],
+
+    xAxis: [
+      {
+        type: 'category',
+        data: dates,
+        gridIndex: 0,
+        axisLine: { lineStyle: { color: '#94A3B8' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#334155', fontSize: 11, fontWeight: 'bold', margin: 10 }
+      },
+      {
+        type: 'category',
+        data: dates,
+        gridIndex: 1,
+        axisLine: { lineStyle: { color: '#94A3B8' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#334155', fontSize: 11, fontWeight: 'bold', margin: 10 }
+      }
+    ],
+
+    yAxis: [
+      {
+        type: 'value',
+        gridIndex: 0,
+        name: 'Метры в сутки',
+        nameTextStyle: { color: '#64748B', fontSize: 11, padding: [0, 0, 6, 0] },
+        max: 8500,
+        interval: 1000,
+        axisLabel: { formatter: v => fmt(v), color: '#64748B', fontSize: 10.5 },
+        splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } },
+        axisLine: { show: false },
+        axisTick: { show: false }
+      },
+      {
+        type: 'value',
+        gridIndex: 1,
+        name: 'Накопительно, м',
+        nameTextStyle: { color: '#64748B', fontSize: 11, padding: [0, 0, 6, 0] },
+        min: cfg.yMinCum,
+        max: cfg.yMaxCum,
+        axisLabel: { formatter: v => fmt(v), color: '#64748B', fontSize: 10.5 },
+        splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } },
+        axisLine: { show: false },
+        axisTick: { show: false }
+      }
+    ],
+
     series: [
+      ...planSeries,
+      ...factSeries,
+      factBadgeSeries,
+
+      // Выходные на верхнем графике (невидимая серия для легенды и фона)
       {
-        name: 'План', type: 'bar', xAxisIndex: 0, yAxisIndex: 0, barWidth: '28%', barGap: '20%',
-        itemStyle: { color: p => p.dataIndex < c.facts.length ? c.pCol[0] : c.pCol[1], borderRadius: [3, 3, 0, 0] },
-        label: { show: true, position: 'top', formatter: p => p.dataIndex < c.facts.length ? `План\n${fmt(p.value)}` : fmt(p.value), color: '#94A3B8', fontSize: 9, fontWeight: 'bold', distance: 4, lineHeight: 11 },
-        data: c.plan,
-        markArea: { silent: true, data: weekends.map(i => [{ xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } }, { xAxis: dates[i] }]) }
+        name: 'Выходные дни',
+        type: 'bar',
+        xAxisIndex: 0,
+        yAxisIndex: 0,
+        data: [],
+        itemStyle: { color: 'rgba(254,226,226,0.75)' },
+        markArea: {
+          silent: true,
+          data: weekends.map(i => [
+            { xAxis: dates[i], itemStyle: { color: 'rgba(254,226,226,0.75)' } },
+            { xAxis: dates[i] }
+          ])
+        }
       },
-      ...tSeries,
+
+      idealSeries,
+      cumFactSeries,
+      goldMarkers,
+      badge22,
+      gapLine,
+      deficitBox,
+      endLabel,
+
+      // Зона дефицита (легенда)
       {
-        name: 'Факт (итог)', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, symbolSize: 1, itemStyle: { color: 'transparent' }, tooltip: { show: false },
-        data: dates.map((_, i) => i < c.facts.length ? [i, dailyF[i] + Math.round(c.yTop * 0.018)] : null),
-        label: {
-          show: true, position: 'top', distance: 5,
-          formatter: p => `${fmt(dailyF[p.dataIndex])}\n(${(dailyF[p.dataIndex] / c.plan[p.dataIndex] * 100).toFixed(0)}%)`,
-          color: '#F1F5F9', fontSize: 9, fontWeight: 'bold', backgroundColor: '#1E293B', borderColor: '#334155', borderWidth: 1, borderRadius: 4, padding:, lineHeight: 11
-        }, z: 10
-      },
-      {
-        name: 'Идеальный план', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: cumIdeal,
-        lineStyle: { color: '#64748B', type: 'dashed', width: 1.5 }, itemStyle: { color: '#64748B' }, symbol: 'circle', symbolSize: 4,
-        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(248,113,113,0.18)' }, { offset: 1, color: 'rgba(248,113,113,0.01)' }]) },
-        label: { show: true, position: 'top', distance: 8, formatter: p => `План ${fmt(p.value)}`, color: '#CBD5E1', fontSize: 8.5, fontWeight: 'bold', backgroundColor: 'rgba(30,41,59,0.9)', borderColor: '#475569', borderWidth: 1, borderRadius: 3, padding: [2, 4] },
-        labelLayout: { moveOverlap: 'shiftY' }, z: 2,
-        markLine: { silent: true, data: [{ yAxis: c.tot }], lineStyle: { color: '#EF4444', type: 'dashed', width: 1.5 }, label: { formatter: `Общий план: ${fmt(c.tot)} м`, position: 'insideStartTop', color: '#F87171', fontSize: 10, fontWeight: 'bold' } },
-        markArea: { silent: true, data: weekends.map(i => [{ xAxis: dates[i], itemStyle: { color: 'rgba(239,68,68,0.07)' } }, { xAxis: dates[i] }]) }
-      },
-      {
-        name: 'Факт + прогноз', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: cumFact,
-        lineStyle: { color: c.lCol, width: 3 }, itemStyle: { color: c.lCol }, symbol: 'circle', symbolSize: 7,
-        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: c.aCol[0] }, { offset: 1, color: c.aCol[1] }]) },
-        label: { show: true, position: 'bottom', distance: 8, formatter: p => `${fmt(p.value)} м\n(${(p.value / c.tot * 100).toFixed(1)}%)`, color: '#F8FAFC', fontSize: 8.5, fontWeight: 'bold', backgroundColor: c.bBg, borderColor: c.bBd, borderWidth: 1, borderRadius: 3, padding:, lineHeight: 11 },
-        labelLayout: { moveOverlap: 'shiftY' }, z: 4
-      },
-      { name: 'Точки факта', type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: cumFact.slice(0, c.facts.length).map((v, i) => [dates[i], v]), symbolSize: 9, itemStyle: { color: '#FBBF24', borderColor: '#0B1220', borderWidth: 2 }, tooltip: { show: false }, z: 6 },
-      { name: 'Разрыв', type: 'line', xAxisIndex: 1, yAxisIndex: 1, symbolSize: 0, tooltip: { show: false }, data: [[dates[11], cumFact[11]], [dates[11], c.tot]], lineStyle: { color: '#EF4444', width: 2.5 }, z: 5 },
-      {
-        name: 'Дефицит', type: 'scatter', xAxisIndex: 1, yAxisIndex: 1, data: [[dates[11], c.defY]], symbolSize: 0, tooltip: { show: false },
-        label: { show: true, position: 'top', formatter: `${c.defLbl}\n(15–22.12)\n−${fmt(gap)} м`, color: '#FEE2E2', fontSize: 10, fontWeight: 'bold', backgroundColor: 'rgba(127,29,29,0.94)', borderColor: '#EF4444', borderWidth: 1, borderRadius: 6, padding:, lineHeight: 13, align: 'center' }, z: 20
+        name: 'Зона отставания (дефицит)',
+        type: 'line',
+        xAxisIndex: 1,
+        yAxisIndex: 1,
+        data: [],
+        lineStyle: { color: '#FCA5A5', width: 1 },
+        itemStyle: { color: '#FCA5A5' },
+        areaStyle: { color: 'rgba(248,113,113,0.18)' }
       }
     ]
   };
 }
-const delsP =;
-const tksP  =;
-const f = (n, v, c) => ({ n, v, c });
 
-const charts = [
-  { id: 'c-all', opt: makeOption({
-    plan: delsP.map((v, i) => v + tksP[i]), start: 73457, tot: 132908,
-    facts: [
-      [f('ДЭЛС',450,'#3B82F6'), f('ТКС',1944,'#10B981')], [f('ДЭЛС',2204,'#3B82F6'), f('ТКС',1631,'#10B981')],
-      [f('ДЭЛС',2160,'#3B82F6'), f('ТКС',1782,'#10B981')], [f('ДЭЛС',1956,'#3B82F6'), f('ТКС',1425,'#10B981')],
-      [f('ДЭЛС',545,'#3B82F6'),  f('ТКС',4930,'#10B981')], [f('ДЭЛС',2528,'#3B82F6'), f('ТКС',805,'#10B981')],
-      [f('ДЭЛС',1395,'#3B82F6'), f('ТКС',3599,'#10B981')], [f('ДЭЛС',844,'#3B82F6'),  f('ТКС',3581,'#10B981')]
-    ],
-    tracks: ['ДЭЛС','ТКС'], colors: { 'ДЭЛС':'#3B82F6', 'ТКС':'#10B981' }, pCol: ['#94A3B8','#64748B'],
-    lCol: '#818CF8', aCol: ['rgba(129,140,248,0.22)','rgba(129,140,248,0.02)'], bBg: 'rgba(67,56,202,0.88)', bBd: '#818CF8',
-    yTop: 7600, yMin: 65000, yMax: 148000, yStep: 15000, defLbl: 'Общий дефицит', defY: 94000
-  })},
-  { id: 'c-tks', opt: makeOption({
-    plan: tksP, start: 27072, tot: 63684,
-    facts: [
-      [f('316-351',1017,'#059669'), f('963-215',927,'#34D399')],
-      [f('316-351',651,'#059669'),  f('923-963',286,'#10B981'), f('963-215',694,'#34D399')],
-      [f('316-351',1348,'#059669'), f('923-963',281,'#10B981'), f('963-215',153,'#34D399')],
-      [f('316-351',1041,'#059669'), f('923-963',384,'#10B981')],
-      [f('372-923',4930,'#047857')], [f('372-923',805,'#047857')],
-      [f('316-351',1138,'#059669'), f('372-923',1311,'#047857'), f('923-963',866,'#10B981'), f('963-215',284,'#34D399')],
-      [f('316-351',680,'#059669'),  f('372-923',2773,'#047857'), f('923-963',128,'#10B981')]
-    ],
-    tracks: ['316-351','372-923','923-963','963-215'], colors: { '316-351':'#059669','372-923':'#047857','923-963':'#10B981','963-215':'#34D399' },
-    pCol: ['#6EE7B7','#10B981'], lCol: '#10B981', aCol: ['rgba(16,185,129,0.22)','rgba(16,185,129,0.02)'], bBg: 'rgba(6,95,70,0.88)', bBd: '#34D399',
-    yTop: 6000, yMin: 22000, yMax: 72000, yStep: 10000, defLbl: 'Дефицит ТКС', defY: 36000
-  })},
-  { id: 'c-dels', opt: makeOption({
-    plan: delsP, start: 46836, tot: 69224,
-    facts: [
-      [f('215-907',450,'#3B82F6')],
-      [f('DataPro-931',610,'#60A5FA'), f('215-907',1034,'#3B82F6'), f('351-372',560,'#1D4ED8')],
-      [f('215-907',520,'#3B82F6'), f('351-372',1640,'#1D4ED8')],
-      [f('НТВ-215',370,'#06B6D4'), f('351-372',1586,'#1D4ED8')],
-      [f('351-372',545,'#1D4ED8')],
-      [f('215-907',929,'#3B82F6'), f('351-372',1599,'#1D4ED8')],
-      [f('215-907',290,'#3B82F6'), f('351-372',1105,'#1D4ED8')],
-      [f('ENKA-907',100,'#22D3EE'), f('351-372',744,'#1D4ED8')]
-    ],
-    tracks: ['DataPro-931','215-907','351-372','НТВ-215','ENKA-907'], colors: { 'DataPro-931':'#60A5FA','215-907':'#3B82F6','351-372':'#1D4ED8','НТВ-215':'#06B6D4','ENKA-907':'#22D3EE' },
-    pCol: ['#60A5FA','#3B82F6'], lCol: '#3B82F6', aCol: ['rgba(59,130,246,0.22)','rgba(59,130,246,0.02)'], bBg: 'rgba(29,78,216,0.88)', bBd: '#60A5FA',
-    yTop: 3500, yMin: 42000, yMax: 76000, yStep: 5000, defLbl: 'Дефицит ДЭЛС', defY: 51500
-  })}
-].map(x => { const ch = echarts.init(document.getElementById(x.id)); ch.setOption(x.opt); return ch; });
+// ======================= RENDER =======================
+const instances = [];
+Object.values(modes).forEach(cfg => {
+  const dom = document.getElementById(cfg.el);
+  const chart = echarts.init(dom);
+  chart.setOption(buildOption(cfg));
+  instances.push(chart);
+});
 
-window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+window.addEventListener('resize', () => {
+  instances.forEach(ch => ch.resize());
+});
 </script>
 </body>
 </html>
