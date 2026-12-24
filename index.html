@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ДЭЛС и ТКС · План–факт прокладки кабеля (15.12 – 26.12.2026)</title>
+<title>ДЭЛС, ТКС и РСХ · План–факт прокладки кабеля (15.12 – 26.12.2026)</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,6 +24,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     background: rgba(15, 23, 42, 0.94);
     border: 1px solid #1E293B;
     border-radius: 12px;
@@ -35,13 +36,13 @@
     font-weight: 800;
     color: #F8FAFC;
   }
-  .nav-links { display: flex; gap: 10px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
   .nav-links a {
     color: #94A3B8;
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 8px;
     border: 1px solid #1E293B;
     background: #111C2E;
@@ -85,15 +86,16 @@
 <body>
 
 <div class="top-nav">
-  <h1>Подрядчики ДЭЛС и ТКС · План–факт прокладки кабеля (15.12 – 26.12.2026)</h1>
+  <h1>ДЭЛС, ТКС и РСХ · План–факт прокладки кабеля (15.12 – 26.12.2026)</h1>
   <div class="nav-links">
-    <a href="#screen1">1. ДЭЛС + ТКС</a>
+    <a href="#screen1">1. ДЭЛС + ТКС + РСХ</a>
     <a href="#screen2">2. Только ТКС</a>
     <a href="#screen3">3. Только ДЭЛС</a>
+    <a href="#screen4">4. Только РСХ</a>
   </div>
 </div>
 
-<div class="scroll-hint">Прокручивайте страницу вниз — каждый график на отдельном экране</div>
+<div class="scroll-hint">Прокручивайте страницу вниз — каждый блок занимает отдельный экран</div>
 
 <section class="screen" id="screen1">
   <div id="chartCombined" class="chart-box"></div>
@@ -107,17 +109,24 @@
   <div id="chartDels" class="chart-box"></div>
 </section>
 
+<section class="screen" id="screen4">
+  <div id="chartRsx" class="chart-box"></div>
+</section>
+
 <script>
 // ======================= DATA =======================
 const dates    = ['15.12','16.12','17.12','18.12','19.12','20.12',
                   '21.12','22.12','23.12','24.12','25.12','26.12'];
-const weekends = [5, 6, 11]; // 20.12, 21.12, 26.12
+const FACT_DAYS = 9; // факт заполнен по 23.12 включительно (индексы 0..8)
+const weekends = [4, 5, 11]; // 19.12, 20.12, 26.12 — выходные
 
-// Планы по дням (из итоговой строки таблицы)
-const planDels = [1085, 2000, 1700, 1610, 2000, 2000, 2456, 2000, 2000, 2000, 2000, 1523];
-const planTkc  = [4400, 4380, 3000, 3000, 3000, 2484, 2400, 2400, 2400, 2400, 2400, 2325];
+// Планы по дням (из таблицы)
+// ДЭЛС: 17.12 и 18.12 по 1000 (т.к. НТВ-215 700+610 ушёл в РСХ)
+const planDels = [1085, 2000, 1000, 1000, 2000, 2000, 2456, 2000, 2000, 2000, 2000, 1523]; // сумма 21 064
+const planTkc  = [4400, 4380, 3000, 3000, 3000, 2484, 2400, 2400, 2400, 2400, 2400, 2325]; // сумма 34 589
+const planRsx  = [0,    0,    700,  610,  0,    0,    0,    0,    0,    0,    0,    0];    // сумма 1 310
 
-// Факт ДЭЛС по трассам (15.12 - 22.12)
+// Факт ДЭЛС по трассам (15.12 - 23.12)
 const delsFacts = [
   [{name:'215-907',     value:450,  color:'#2563EB'}],
   [{name:'DataPro-931', value:610,  color:'#38BDF8'},
@@ -125,26 +134,29 @@ const delsFacts = [
    {name:'351-372',     value:560,  color:'#4338CA'}],
   [{name:'215-907',     value:520,  color:'#2563EB'},
    {name:'351-372',     value:1640, color:'#4338CA'}],
-  [{name:'НТВ-215',     value:370,  color:'#14B8A6'},
-   {name:'351-372',     value:1586, color:'#4338CA'}],
+  [{name:'351-372',     value:1586, color:'#4338CA'}],
   [{name:'351-372',     value:545,  color:'#4338CA'}],
   [{name:'215-907',     value:929,  color:'#2563EB'},
    {name:'351-372',     value:1599, color:'#4338CA'}],
   [{name:'215-907',     value:290,  color:'#2563EB'},
    {name:'351-372',     value:1105, color:'#4338CA'}],
   [{name:'ENKA-907',    value:100,  color:'#C084FC'},
-   {name:'351-372',     value:744,  color:'#4338CA'}]
+   {name:'351-372',     value:744,  color:'#4338CA'}],
+  [{name:'DataPro-931', value:200,  color:'#38BDF8'},
+   {name:'215-907',     value:210,  color:'#2563EB'},
+   {name:'351-372',     value:1251, color:'#4338CA'}]
 ];
 
-// Факт ТКС по участкам (15.12 - 22.12) — исправлено по таблице
+// Факт ТКС по участкам (15.12 - 23.12)
 const tkcFacts = [
   [{name:'316-351', value:1017, color:'#10B981'},
    {name:'963-215', value:927,  color:'#065F46'}],
   [{name:'316-351', value:651,  color:'#10B981'},
-   {name:'963-215', value:980,  color:'#065F46'}],
-  [{name:'316-351', value:1348, color:'#10B981'},
    {name:'923-963', value:286,  color:'#0D9488'},
-   {name:'963-215', value:148,  color:'#065F46'}],
+   {name:'963-215', value:694,  color:'#065F46'}],
+  [{name:'316-351', value:1348, color:'#10B981'},
+   {name:'923-963', value:281,  color:'#0D9488'},
+   {name:'963-215', value:153,  color:'#065F46'}],
   [{name:'316-351', value:1041, color:'#10B981'},
    {name:'923-963', value:384,  color:'#0D9488'}],
   [{name:'372-923', value:4930, color:'#047857'}],
@@ -155,7 +167,24 @@ const tkcFacts = [
    {name:'963-215', value:284,  color:'#065F46'}],
   [{name:'316-351', value:680,  color:'#10B981'},
    {name:'372-923', value:2773, color:'#047857'},
-   {name:'923-963', value:128,  color:'#0D9488'}]
+   {name:'923-963', value:128,  color:'#0D9488'}],
+  [{name:'316-351', value:495,  color:'#10B981'},
+   {name:'372-923', value:690,  color:'#047857'},
+   {name:'923-963', value:208,  color:'#0D9488'}]
+];
+
+// Факт РСХ по трассам (15.12 - 23.12): НТВ-215 и М10-215
+const rsxFacts = [
+  [],
+  [],
+  [],
+  [{name:'НТВ-215', value:370,  color:'#F97316'}],
+  [],
+  [],
+  [],
+  [],
+  [{name:'НТВ-215', value:900,  color:'#F97316'},
+   {name:'М10-215', value:1564, color:'#EA580C'}]
 ];
 
 // ==================== HELPERS ====================
@@ -164,7 +193,8 @@ const sumDay = arr => arr.reduce((s, item) => s + item.value, 0);
 
 const dailyDels = delsFacts.map(sumDay);
 const dailyTkc  = tkcFacts.map(sumDay);
-const dailyComb = dailyDels.map((v, i) => v + dailyTkc[i]);
+const dailyRsx  = rsxFacts.map(sumDay);
+const dailyComb = dailyDels.map((v, i) => v + dailyTkc[i] + dailyRsx[i]);
 
 const buildCum = (basePlan, baseFact, dailyPlan, dailyFact) => {
   const cumIdeal = [];
@@ -174,40 +204,43 @@ const buildCum = (basePlan, baseFact, dailyPlan, dailyFact) => {
   const cumFact = [];
   let af = baseFact;
   for (let i = 0; i < dates.length; i++) {
-    af += (i < 8 ? dailyFact[i] : dailyPlan[i]);
+    af += (i < FACT_DAYS ? dailyFact[i] : dailyPlan[i]);
     cumFact.push(af);
   }
   return { cumIdeal, cumFact };
 };
 
 // Итоги строго по таблице
-// ДЭЛС
-const delsTotalPlan = 69224;
-const delsBasePlan  = 69224 - planDels.reduce((a, b) => a + b, 0); // 46850
-const delsBaseFact  = 46836; // итого по факту ДЭЛС из таблицы
+// ДЭЛС (без НТВ-215): общий план 67 914, план 15-26.12 = 21 064, база плана = 46 850
+const delsTotalPlan = 67914;
+const delsBasePlan  = 46850;
+const delsBaseFact  = 46836;
 const delsCum = buildCum(delsBasePlan, delsBaseFact, planDels, dailyDels);
-const delsGap = planDels.slice(0, 8).reduce((a, b) => a + b, 0)
-              - dailyDels.reduce((a, b) => a + b, 0); // 2769
+const delsGap = planDels.slice(0, FACT_DAYS).reduce((a, b) => a + b, 0)
+              - dailyDels.reduce((a, b) => a + b, 0); // 2 168
 
-// ТКС (исправлено по таблице)
-const tkcTotalPlan = 63684; // 24843 + 17497 + 12000 + 9344
-const tkcBasePlan  = 63684 - planTkc.reduce((a, b) => a + b, 0); // 29095
-const tkcBaseFact  = 29016; // 12993 + 2221 + 6516 + 7286 (итого по факту ТКС из таблицы)
+// ТКС: общий план 63 684, план 15-26.12 = 34 589, база плана = 29 095
+const tkcTotalPlan = 63684;
+const tkcBasePlan  = 29095;
+const tkcBaseFact  = 29016;
 const tkcCum = buildCum(tkcBasePlan, tkcBaseFact, planTkc, dailyTkc);
-const tkcGap = planTkc.slice(0, 8).reduce((a, b) => a + b, 0)
-             - dailyTkc.reduce((a, b) => a + b, 0); // 5367
+const tkcGap = planTkc.slice(0, FACT_DAYS).reduce((a, b) => a + b, 0)
+             - dailyTkc.reduce((a, b) => a + b, 0); // 6 374
 
-// ДЭЛС + ТКС
-const totalPlanAll = 132908;
-const basePlanAll  = delsBasePlan + tkcBasePlan; // 75945
-const baseFactAll  = 75851; // итого по факту из таблицы (46836 + 29015/29016)
-const combCum = buildCum(
-  basePlanAll,
-  baseFactAll,
-  dates.map((_, i) => planDels[i] + planTkc[i]),
-  dailyComb
-);
-const combGap = delsGap + tkcGap; // 8136
+// РСХ: общий план 5 174 (НТВ 1310 + М10 3864), база плана = 3 864, база факта = 2 000
+const rsxTotalPlan = 5174;
+const rsxBasePlan  = 3864;
+const rsxBaseFact  = 2000;
+const rsxCum = buildCum(rsxBasePlan, rsxBaseFact, planRsx, dailyRsx);
+const rsxGap = rsxCum.cumIdeal[7] - rsxCum.cumFact[7]; // 340
+
+// ДЭЛС + ТКС + РСХ: общий план 136 772, база плана = 79 809, база факта = 77 851
+const totalPlanAll = 136772;
+const basePlanAll  = 79809;
+const baseFactAll  = 77851;
+const combDailyPlan = dates.map((_, i) => planDels[i] + planTkc[i] + planRsx[i]);
+const combCum = buildCum(basePlanAll, baseFactAll, combDailyPlan, dailyComb);
+const combGap = combCum.cumIdeal[7] - combCum.cumFact[7]; // 8 882
 
 // ==================== WEEKEND AREA ====================
 const weekendArea = weekends.map(i => [
@@ -241,15 +274,15 @@ function createOption(cfg) {
 
   const isCombined = contractors.length > 1;
 
-  // --- План (стек, светлые пастельные цвета) ---
+  // --- План (стек, пастельные цвета) ---
   const planSeries = contractors.map((c, idx) => ({
     name: `${c.name} (план)`,
     type: 'bar',
     stack: 'plan',
     xAxisIndex: 0,
     yAxisIndex: 0,
-    barWidth: isCombined ? '24%' : '26%',
-    barGap: isCombined ? '12%' : '20%',
+    barWidth: isCombined ? '23%' : '26%',
+    barGap: isCombined ? '14%' : '20%',
     itemStyle: {
       color: c.planColor,
       borderColor: '#FFFFFF',
@@ -262,10 +295,10 @@ function createOption(cfg) {
       distance: 3,
       formatter: p => {
         const i = p.dataIndex;
-        return i < 8 ? `План\n${fmt(dailyPlanTotal[i])}` : fmt(dailyPlanTotal[i]);
+        return i < FACT_DAYS ? `План\n${fmt(dailyPlanTotal[i])}` : fmt(dailyPlanTotal[i]);
       },
       color: '#94A3B8',
-      fontSize: isCombined ? 8 : 8.8,
+      fontSize: isCombined ? 7.8 : 8.8,
       fontWeight: 'bold',
       lineHeight: 11
     },
@@ -281,7 +314,7 @@ function createOption(cfg) {
     symbolSize: 1,
     itemStyle: { color: 'transparent' },
     tooltip: { show: false },
-    data: dates.map((_, i) => i < 8 ? [i, dailyFactTotal[i] + yMaxDay * 0.04] : null),
+    data: dates.map((_, i) => i < FACT_DAYS ? [i, dailyFactTotal[i] + yMaxDay * 0.04] : null),
     label: {
       show: true,
       position: 'top',
@@ -295,7 +328,7 @@ function createOption(cfg) {
         return `Факт\n${fmt(f)}\n(${pct}%)`;
       },
       color: '#FFFFFF',
-      fontSize: isCombined ? 8 : 8.6,
+      fontSize: isCombined ? 7.6 : 8.6,
       fontWeight: 'bold',
       backgroundColor: 'rgba(15, 23, 42, 0.55)',
       borderColor: 'rgba(255, 255, 255, 0.28)',
@@ -397,11 +430,11 @@ function createOption(cfg) {
   };
 
   const goldMarkers = {
-    name: 'Факт (15–22.12)',
+    name: 'Факт (15–23.12)',
     type: 'scatter',
     xAxisIndex: 1,
     yAxisIndex: 1,
-    data: cumFact.slice(0, 8).map((v, i) => [dates[i], v]),
+    data: cumFact.slice(0, FACT_DAYS).map((v, i) => [dates[i], v]),
     symbolSize: 9.5,
     itemStyle: { color: '#FBBF24', borderColor: '#0B1220', borderWidth: 1.8 },
     tooltip: { show: false },
@@ -432,7 +465,7 @@ function createOption(cfg) {
       show: true,
       position: 'top',
       distance: 8,
-      formatter: `Дефицит (15–22.12):\n−${fmt(gap)} м`,
+      formatter: `Дефицит (15–23.12):\n−${fmt(gap)} м`,
       color: '#FEE2E2',
       fontSize: 10,
       fontWeight: 'bold',
@@ -473,7 +506,7 @@ function createOption(cfg) {
     ],
 
     grid: [
-      { left: 82, right: 44, top: 116, height: '32%' },
+      { left: 82, right: 44, top: 122, height: '31.5%' },
       { left: 82, right: 44, top: 468, height: '34%' }
     ],
 
@@ -505,7 +538,7 @@ function createOption(cfg) {
                      </div>`;
           });
 
-          if (idx < 8) {
+          if (idx < FACT_DAYS) {
             html += `<div style="margin-top:7px;padding-top:6px;border-top:1px solid #334155;color:#94A3B8;font-size:11px">
                        Факт по участкам / трассам:
                      </div>`;
@@ -560,7 +593,7 @@ function createOption(cfg) {
       right: 24,
       itemWidth: 13,
       itemHeight: 8,
-      textStyle: { color: '#94A3B8', fontSize: 9.8 },
+      textStyle: { color: '#94A3B8', fontSize: 9.5 },
       selectedMode: 'multiple'
     },
 
@@ -641,14 +674,23 @@ const tkcColors = {
   '963-215':'#065F46'
 };
 
-const makeStackSeries = (trackList, colorMap, breakdowns, minLabelVal) =>
+const rsxTracks = ['НТВ-215','М10-215'];
+const rsxColors = {
+  'НТВ-215':'#F97316',
+  'М10-215':'#EA580C'
+};
+
+// Для ДЭЛС исключаем НТВ-215 (он ушёл в РСХ)
+const delsTracksOnly = ['ENKA-907','DataPro-931','215-907','351-372'];
+
+const makeStackSeries = (trackList, colorMap, breakdowns, minLabelVal, barW) =>
   trackList.map(tr => ({
     name: `${tr} (факт)`,
     type: 'bar',
     stack: 'fact',
     xAxisIndex: 0,
     yAxisIndex: 0,
-    barWidth: '24%',
+    barWidth: barW || '23%',
     itemStyle: {
       color: colorMap[tr],
       borderColor: 'rgba(15, 23, 42, 0.65)',
@@ -664,43 +706,46 @@ const makeStackSeries = (trackList, colorMap, breakdowns, minLabelVal) =>
       position: 'inside',
       formatter: p => p.value >= minLabelVal ? `${tr}\n${fmt(p.value)}` : '',
       color: '#FFFFFF',
-      fontSize: 7.2,
+      fontSize: 7.0,
       fontWeight: 'bold',
       lineHeight: 9.5
     },
     data: dates.map((_, i) => {
-      if (i >= 8) return null;
+      if (i >= FACT_DAYS) return null;
       const found = breakdowns[i].find(item => item.name === tr);
       return found ? found.value : 0;
     })
   }));
 
 const combFactSeries = [
-  ...makeStackSeries(delsTracks, delsColors, delsFacts, 600),
-  ...makeStackSeries(tkcTracks,  tkcColors,  tkcFacts,  600)
+  ...makeStackSeries(delsTracksOnly, delsColors, delsFacts, 600, '21%'),
+  ...makeStackSeries(tkcTracks,      tkcColors,  tkcFacts,  600, '21%'),
+  ...makeStackSeries(rsxTracks,      rsxColors,  rsxFacts,  450, '21%')
 ];
 
-const tkcFactSeries  = makeStackSeries(tkcTracks,  tkcColors,  tkcFacts,  450);
-const delsFactSeries = makeStackSeries(delsTracks, delsColors, delsFacts, 350);
+const tkcFactSeries  = makeStackSeries(tkcTracks,  tkcColors,  tkcFacts,  450, '26%');
+const delsFactSeries = makeStackSeries(delsTracksOnly, delsColors, delsFacts, 350, '26%');
+const rsxFactSeries  = makeStackSeries(rsxTracks,  rsxColors,  rsxFacts,  350, '26%');
 
 // ==================== CONFIGS ====================
 const configCombined = {
-  titleTop: '1. ДЭЛС + ТКС · План–факт прокладки кабеля по дням и участкам (15.12 – 26.12.2026)',
-  titleBottom: 'Накопительный прогресс ДЭЛС + ТКС с учётом факта за 15–22.12.2026 (м)',
+  titleTop: '1. ДЭЛС + ТКС + РСХ · План–факт прокладки кабеля по дням и участкам (15.12 – 26.12.2026)',
+  titleBottom: 'Накопительный прогресс ДЭЛС + ТКС + РСХ с учётом факта за 15–23.12.2026 (м)',
   contractors: [
     { name: 'ДЭЛС', plan: planDels, planColor: '#93C5FD' },
-    { name: 'ТКС',  plan: planTkc,  planColor: '#86EFAC' }
+    { name: 'ТКС',  plan: planTkc,  planColor: '#86EFAC' },
+    { name: 'РСХ',  plan: planRsx,  planColor: '#FCD34D' }
   ],
-  factBreakdowns: dates.map((_, i) => i < 8 ? [...delsFacts[i], ...tkcFacts[i]] : []),
+  factBreakdowns: dates.map((_, i) => i < FACT_DAYS ? [...delsFacts[i], ...tkcFacts[i], ...rsxFacts[i]] : []),
   factSeries: combFactSeries,
   cumIdeal: combCum.cumIdeal,
   cumFact: combCum.cumFact,
   totalPlan: totalPlanAll,
-  dailyPlanTotal: dates.map((_, i) => planDels[i] + planTkc[i]),
+  dailyPlanTotal: combDailyPlan,
   dailyFactTotal: dailyComb,
   gap: combGap,
   yMaxDay: 8600,
-  yMinCum: 68000,
+  yMinCum: 72000,
   yMaxCum: 140000,
   yIntervalCum: 10000,
   lineColor: '#38BDF8',
@@ -708,59 +753,85 @@ const configCombined = {
   areaBotColor: 'rgba(56,189,248,0.02)',
   badgeBg: 'rgba(2,132,199,0.88)',
   badgeBorder: '#7DD3FC',
-  deficitBoxY: 84500
+  deficitBoxY: 84000
 };
 
 const configTkc = {
   titleTop: '2. Только ТКС · План–факт прокладки кабеля по дням и участкам (15.12 – 26.12.2026)',
-  titleBottom: 'Накопительный прогресс ТКС с учётом факта за 15–22.12.2026 (м)',
+  titleBottom: 'Накопительный прогресс ТКС с учётом факта за 15–23.12.2026 (м)',
   contractors: [
     { name: 'ТКС', plan: planTkc, planColor: '#86EFAC' }
   ],
-  factBreakdowns: dates.map((_, i) => i < 8 ? tkcFacts[i] : []),
+  factBreakdowns: dates.map((_, i) => i < FACT_DAYS ? tkcFacts[i] : []),
   factSeries: tkcFactSeries,
   cumIdeal: tkcCum.cumIdeal,
   cumFact: tkcCum.cumFact,
   totalPlan: tkcTotalPlan,
   dailyPlanTotal: planTkc,
-  dailyFactTotal: dates.map((_, i) => i < 8 ? dailyTkc[i] : null),
+  dailyFactTotal: dates.map((_, i) => i < FACT_DAYS ? dailyTkc[i] : null),
   gap: tkcGap,
   yMaxDay: 6600,
-  yMinCum: 24000,
-  yMaxCum: 70000,
+  yMinCum: 26000,
+  yMaxCum: 68000,
   yIntervalCum: 8000,
   lineColor: '#10B981',
   areaTopColor: 'rgba(16,185,129,0.24)',
   areaBotColor: 'rgba(16,185,129,0.02)',
   badgeBg: 'rgba(6,95,70,0.88)',
   badgeBorder: '#34D399',
-  deficitBoxY: 36000
+  deficitBoxY: 34500
 };
 
 const configDels = {
   titleTop: '3. Только ДЭЛС · План–факт прокладки кабеля по дням и трассам (15.12 – 26.12.2026)',
-  titleBottom: 'Накопительный прогресс ДЭЛС с учётом факта за 15–22.12.2026 (м)',
+  titleBottom: 'Накопительный прогресс ДЭЛС с учётом факта за 15–23.12.2026 (м)',
   contractors: [
     { name: 'ДЭЛС', plan: planDels, planColor: '#93C5FD' }
   ],
-  factBreakdowns: dates.map((_, i) => i < 8 ? delsFacts[i] : []),
+  factBreakdowns: dates.map((_, i) => i < FACT_DAYS ? delsFacts[i] : []),
   factSeries: delsFactSeries,
   cumIdeal: delsCum.cumIdeal,
   cumFact: delsCum.cumFact,
   totalPlan: delsTotalPlan,
   dailyPlanTotal: planDels,
-  dailyFactTotal: dates.map((_, i) => i < 8 ? dailyDels[i] : null),
+  dailyFactTotal: dates.map((_, i) => i < FACT_DAYS ? dailyDels[i] : null),
   gap: delsGap,
   yMaxDay: 3500,
-  yMinCum: 42000,
-  yMaxCum: 76000,
+  yMinCum: 44000,
+  yMaxCum: 74000,
   yIntervalCum: 5000,
   lineColor: '#3B82F6',
   areaTopColor: 'rgba(59,130,246,0.24)',
   areaBotColor: 'rgba(59,130,246,0.02)',
   badgeBg: 'rgba(29,78,216,0.88)',
   badgeBorder: '#60A5FA',
-  deficitBoxY: 51500
+  deficitBoxY: 52500
+};
+
+const configRsx = {
+  titleTop: '4. Только РСХ (НТВ-215 и М10-215) · План–факт прокладки кабеля (15.12 – 26.12.2026)',
+  titleBottom: 'Накопительный прогресс РСХ с учётом факта за 15–23.12.2026 (м)',
+  contractors: [
+    { name: 'РСХ', plan: planRsx, planColor: '#FCD34D' }
+  ],
+  factBreakdowns: dates.map((_, i) => i < FACT_DAYS ? rsxFacts[i] : []),
+  factSeries: rsxFactSeries,
+  cumIdeal: rsxCum.cumIdeal,
+  cumFact: rsxCum.cumFact,
+  totalPlan: rsxTotalPlan,
+  dailyPlanTotal: planRsx,
+  dailyFactTotal: dates.map((_, i) => i < FACT_DAYS ? dailyRsx[i] : null),
+  gap: rsxGap,
+  yMaxDay: 3800,
+  yMinCum: 1000,
+  yMaxCum: 5800,
+  yIntervalCum: 800,
+  lineColor: '#F97316',
+  areaTopColor: 'rgba(249,115,22,0.24)',
+  areaBotColor: 'rgba(249,115,22,0.02)',
+  badgeBg: 'rgba(154,52,18,0.88)',
+  badgeBorder: '#FB923C',
+  deficitBoxY: 2400
 };
 
 // ==================== RENDER ====================
@@ -768,7 +839,8 @@ const charts = [];
 [
   ['chartCombined', configCombined],
   ['chartTkc',      configTkc],
-  ['chartDels',     configDels]
+  ['chartDels',     configDels],
+  ['chartRsx',      configRsx]
 ].forEach(([id, cfg]) => {
   const dom = document.getElementById(id);
   const chart = echarts.init(dom);
